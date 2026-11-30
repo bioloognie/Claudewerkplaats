@@ -137,17 +137,17 @@
           "**Celmembraan** met daaromheen een **celwand**; soms een slijmkapsel en een of meer zweepharen.",
           "**Geen** mitochondriën, ER of Golgi-systeem.",
         ] },
-        { kop: "Vermenigvuldiging: tweedeling", stappen: [
+        { kop: "Vermenigvuldiging: deling", stappen: [
           "Het DNA wordt verdubbeld.",
           "De cel groeit en de twee DNA-moleculen gaan elk naar een kant.",
-          "De cel snoert in het midden in en deelt in twee **genetisch identieke** cellen.",
+          "De cel snoert in het midden in en deelt in twee **genetisch identieke** cellen: **klonen**. Dit is ongeslachtelijke voortplanting.",
         ] },
         { kop: "Snelle groei", tekst: [
           "Onder gunstige omstandigheden (voedsel, temperatuur, vocht) delen sommige bacteriën elke 20 à 30 minuten. Het aantal **verdubbelt** dan steeds: 1 → 2 → 4 → 8 … Na 10 verdubbelingen zijn het er al 2¹⁰ = 1024.",
           "In een afgesloten ruimte stopt de groei als voedsel opraakt of afvalstoffen zich ophopen. De groeicurve wordt dan **S-vormig**.",
         ] },
         { kop: "Extra voor vwo: variatie zonder seks", niveaus: ["vwo"], lijst: [
-          "Bij tweedeling ontstaan kopieën, maar door **mutaties** bij het kopiëren van het DNA ontstaat toch variatie. Door de enorme aantallen gebeurt dat vaak.",
+          "Bij deling ontstaan klonen, maar door **mutaties** bij het kopiëren van het DNA ontstaat toch variatie. Door de enorme aantallen gebeurt dat vaak.",
           "Bacteriën kunnen **plasmiden** aan elkaar doorgeven (conjugatie), ook aan andere soorten. Zo verspreidt een resistentiegen zich snel.",
         ] },
         { kop: "Antibiotica", lijst: [
@@ -173,8 +173,8 @@
           waarom: [null, "Menselijke cellen hebben wel ribosomen.", "Antibiotica worden juist via het bloed verspreid.", "Menselijke cellen maken wel eiwitten, met hun eigen ribosomen."] },
         { vraag: "Welke uitspraak over antibioticaresistentie is juist?", opties: ["Resistente bacteriën waren al aanwezig en blijven over na gebruik van het antibioticum.", "Bacteriën worden resistent doordat ze aan het antibioticum wennen.", "Het antibioticum veroorzaakt de mutatie die resistentie geeft.", "De patiënt wordt resistent tegen het antibioticum."], goed: 0,
           waarom: [null, "Bacteriën wennen niet: het is selectie van bacteriën die al resistent waren.", "Mutaties ontstaan door toeval; het antibioticum selecteert alleen.", "Niet de patiënt, maar de bacteriepopulatie wordt resistent."] },
-        { niveaus: ["vwo"], vraag: "Hoe kan een resistentiegen in korte tijd in een andere bacteriesoort terechtkomen?", opties: ["Door overdracht van een plasmide tussen bacteriën", "Door tweedeling", "Doordat de andere soort het antibioticum afbreekt", "Doordat antistoffen het gen overbrengen"], goed: 0,
-          waarom: [null, "Bij tweedeling gaat het gen alleen naar de nakomelingen van dezelfde bacterie.", "Afbreken van het antibioticum verklaart niet hoe het gen in de andere soort komt.", "Antistoffen dragen geen genen over."] },
+        { niveaus: ["vwo"], vraag: "Hoe kan een resistentiegen in korte tijd in een andere bacteriesoort terechtkomen?", opties: ["Door overdracht van een plasmide tussen bacteriën", "Door deling", "Doordat de andere soort het antibioticum afbreekt", "Doordat antistoffen het gen overbrengen"], goed: 0,
+          waarom: [null, "Bij deling gaat het gen alleen naar de nakomelingen van dezelfde bacterie.", "Afbreken van het antibioticum verklaart niet hoe het gen in de andere soort komt.", "Antistoffen dragen geen genen over."] },
       ],
     },
     // =====================================================================

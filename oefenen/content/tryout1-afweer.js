@@ -370,7 +370,7 @@ window.OEFENSETS.push({
       schakels: [
         { t: "Bij DNA-replicatie ontstaat in één bacterie een mutatie die resistentie geeft.", niv: ["molecuul"] },
         { t: "Het antibioticum doodt de gevoelige bacteriën.", niv: ["cel"] },
-        { t: "De resistente bacterie overleeft en deelt door tweedeling.", niv: ["cel"] },
+        { t: "De resistente bacterie overleeft en deelt: er ontstaan klonen.", niv: ["cel"] },
         { t: "Het aandeel resistente bacteriën in de populatie neemt toe.", niv: ["populatie"] },
       ],
       afleiders: [
@@ -412,7 +412,7 @@ window.OEFENSETS.push({
         { t: "De virusdeeltjes komen vrij uit de cel.", niv: ["cel"] },
       ],
       afleiders: [
-        { t: "Het virus deelt zich door tweedeling.", waarom: "Een virus kan zich niet zelf delen. De gastheercel maakt nieuwe virusdeeltjes." },
+        { t: "Het virus deelt zich zelfstandig.", waarom: "Een virus kan zich niet zelf delen. De gastheercel maakt nieuwe virusdeeltjes." },
         { t: "Het virus maakt viruseiwitten met zijn eigen ribosomen.", waarom: "Een virus heeft geen ribosomen. Het gebruikt die van de gastheercel." },
         { t: "Het virus kan elke cel binnendringen, ongeacht de receptoren.", waarom: "Alleen cellen met een passende receptor kunnen worden geïnfecteerd: structuur bepaalt functie (C25)." },
       ],
