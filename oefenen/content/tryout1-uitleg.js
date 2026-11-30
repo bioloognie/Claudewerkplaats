@@ -7,33 +7,35 @@
     // =====================================================================
     {
       id: "afweer", titel: "Afweer", icoon: "🛡️", binas: "Binas 84I t/m 84M", eindterm: "ET16",
-      intro: "Je lichaam verdedigt zich in twee linies: de aangeboren afweer werkt meteen, de verworven afweer is trager maar gericht en onthoudt de ziekteverwekker.",
+      intro: "Je lichaam verdedigt zich in drie linies. De 1e linie (barrières) en de 2e linie (aangeboren afweersysteem) zijn binnen 0 tot 12 uur actief. De 3e linie (verworven afweersysteem) heeft 1 tot 7 dagen nodig, maar valt gericht aan en onthoudt de ziekteverwekker.",
       blokken: [
-        { kop: "Twee linies", tabel: { kolommen: ["", "Aangeboren (niet-specifiek)", "Verworven (specifiek)"], rijen: [
-          ["Werkt tegen", "alles wat lichaamsvreemd is", "één bepaald antigeen"],
-          ["Snelheid", "meteen (minuten tot uren)", "eerste keer traag (1 à 2 weken)"],
-          ["Geheugen", "nee", "ja: geheugencellen"],
-          ["Voorbeelden", "huid, slijmvliezen, maagzuur, macrofagen, ontsteking, koorts", "T-helpercellen, cytotoxische T-cellen, B-cellen, plasmacellen, antistoffen"],
+        { kop: "Drie afweerlinies", tabel: { kolommen: ["", "1e linie", "2e linie", "3e linie"], rijen: [
+          ["Waar?", "uitwendig", "inwendig", "inwendig"],
+          ["Wat?", "passieve barrières", "aangeboren afweersysteem", "verworven afweersysteem"],
+          ["Actief binnen", "0 tot 12 uur", "0 tot 12 uur", "1 tot 7 dagen"],
+          ["Valt aan", "alles wat binnen wil komen", "meerdere typen ziekteverwekkers", "één type ziekteverwekker (één antigeen)"],
+          ["Na herhaalde infectie", "blijft gelijk", "blijft gelijk", "neemt toe: geheugencellen"],
+          ["Voorbeelden", "huid, slijmvliezen, maagzuur, trilharen", "fagocytose, complement, interferonen, koorts", "cellulaire afweer (T-cellen) en humorale afweer (B-cellen, antistoffen)"],
         ] } },
-        { kop: "Barrières: houd ze buiten", lijst: [
+        { kop: "1e linie: barrières (uitwendig)", lijst: [
           "**Huid**: de dode hoornlaag sluit goed af; ziekteverwekkers komen er niet doorheen zolang de huid heel is.",
-          "**Slijmvliezen**: slijm vangt ziekteverwekkers en stof; trilharen voeren het slijm af naar de keel.",
-          "**Speeksel en traanvocht** bevatten enzymen die bacteriën aantasten.",
-          "**Maagzuur**: door de lage pH sterven de meeste ziekteverwekkers in voedsel.",
+          "**Slijmvliezen** van luchtwegen, spijsverteringskanaal, urinewegen en vagina: slijm vangt ziekteverwekkers en stof.",
+          "**Uitscheidingsproducten**: speeksel, talg, tranen, transpiratie en urine spoelen weg of bevatten stoffen die bacteriën aantasten; **maagzuur** doodt de meeste ziekteverwekkers in voedsel door de lage pH.",
+          "**Neushaar** filtert de lucht; **trilharen** in de luchtwegen voeren slijm met ziekteverwekkers af naar de keel.",
         ] },
-        { kop: "Aangeboren afweer: opruimen, ontsteking en koorts", lijst: [
-          "**Macrofagen** (een soort fagocyten) herkennen lichaamsvreemde cellen, schimmels, bacteriën en virussen, nemen ze op (fagocytose) en breken ze af met enzymen uit lysosomen.",
-          "Daarna **presenteren** ze stukjes van de ziekteverwekker, de **antigenen**, aan T-helpercellen. Zo start de verworven afweer.",
+        { kop: "2e linie: aangeboren afweersysteem (inwendig)", lijst: [
+          "**Fagocytose**: macrofagen, granulocyten en dendritische cellen herkennen lichaamsvreemde cellen, schimmels, bacteriën en virussen, nemen ze op en breken ze af met enzymen uit lysosomen.",
+          "Macrofagen (en dendritische cellen) **presenteren** daarna stukjes van de ziekteverwekker, de **antigenen**, aan T-helpercellen. Zo start de 3e linie.",
+          "**Natural killer-cellen (NK-cellen)** doden geïnfecteerde lichaamscellen en kankercellen. **Mestcellen** geven bij een ontsteking stoffen zoals histamine af.",
+          "**Antimicrobiële eiwitten**: **complementeiwitten** in het bloed markeren ziekteverwekkers, trekken fagocyten aan en maken gaten in het membraan van bacteriën. **Interferonen** worden afgegeven door met een virus geïnfecteerde cellen en maken buurcellen beter bestand tegen het virus.",
           "**Ontstekingsreactie**: bloedvaten op de plek verwijden en worden doorlaatbaarder. Gevolg: rood, warm, zwelling en pijn, en er komen meer afweercellen naar de plek.",
           "**Koorts**: stoffen van afweercellen zetten de normwaarde in de hypothalamus hoger. Het lichaam warmt op tot die nieuwe normwaarde (zie thermoregulatie).",
         ] },
-        { kop: "Extra voor vwo: nog meer aangeboren afweer", niveaus: ["vwo"], lijst: [
-          "**Complementsysteem**: eiwitten in het bloed die ziekteverwekkers markeren, fagocyten aantrekken en gaten in het membraan van bacteriën maken.",
-          "**Natural killer-cellen (NK-cellen)** doden geïnfecteerde lichaamscellen en kankercellen, zonder dat ze het antigeen eerst hoeven te leren kennen.",
+        { kop: "Extra voor vwo: van de 2e naar de 3e linie", niveaus: ["vwo"], lijst: [
           "**Macrofagen en dendritische cellen** breken de ziekteverwekker af in lysosomen en presenteren de peptide-antigenen op **MHC-II**.",
           "De **lymfe** vervoert deze antigeen-presenterende cellen en ziekteverwekkers naar de **lymfeknopen**. Daar worden passende T-helpercellen geactiveerd.",
         ] },
-        { kop: "Verworven afweer stap voor stap", stappen: [
+        { kop: "3e linie: verworven afweer stap voor stap", tekst: ["De 3e linie bestaat uit de **cellulaire afweer** (T-cellen die zelf aanvallen) en de **humorale afweer** (B-cellen en de antistoffen in het bloed)."], stappen: [
           "Een macrofaag presenteert een antigeen. Alleen de **T-helpercel met een passende receptor** wordt geactiveerd en gaat delen.",
           "T-helpercellen activeren **B-cellen** die hetzelfde antigeen herkennen. Die delen en worden deels **plasmacellen** (maken antistoffen) en deels **B-geheugencellen**.",
           "T-helpercellen activeren ook **cytotoxische T-cellen** (Tc-cellen). Die doden geïnfecteerde of afwijkende lichaamscellen.",
@@ -47,7 +49,7 @@
           "Antistoffen (immunoglobulinen) markeren antigenen, zodat macrofagen ze beter herkennen en opruimen.",
         ] },
         { kop: "Tweede keer: sneller en sterker", tekst: [
-          "Bij de **primaire reactie** (eerste contact) duurt het ongeveer 1 à 2 weken voordat er veel antistoffen zijn. In die tijd word je vaak ziek.",
+          "Bij de **primaire reactie** (eerste contact) duurt het enkele dagen tot een week voordat de 3e linie goed op gang is. In die tijd word je vaak ziek.",
           "Bij de **secundaire reactie** (tweede contact) zijn er al geheugencellen. Die reageren **sneller en sterker**: er komen binnen enkele dagen veel meer antistoffen. Vaak merk je niets van de infectie. Je bent **immuun**.",
         ] },
         { kop: "Immunisatie", tabel: { kolommen: ["", "Actieve immunisatie", "Passieve immunisatie"], rijen: [
@@ -64,8 +66,12 @@
         ] },
       ],
       check: [
-        { vraag: "Welke afweer werkt meteen bij de eerste besmetting?", opties: ["De aangeboren afweer", "De verworven afweer", "De geheugencellen", "De plasmacellen"], goed: 0,
-          waarom: [null, "De verworven afweer heeft de eerste keer 1 à 2 weken nodig.", "Geheugencellen zijn er pas na een eerste besmetting.", "Plasmacellen ontstaan pas na activatie van B-cellen."] },
+        { vraag: "Welke afweer werkt meteen bij de eerste besmetting, binnen 0 tot 12 uur?", opties: ["De 1e en 2e linie: barrières en aangeboren afweersysteem", "De 3e linie: het verworven afweersysteem", "De geheugencellen", "De plasmacellen"], goed: 0,
+          waarom: [null, "De 3e linie heeft de eerste keer 1 tot 7 dagen nodig.", "Geheugencellen zijn er pas na een eerste besmetting.", "Plasmacellen ontstaan pas na activatie van B-cellen."] },
+        { vraag: "Tot welke afweerlinie hoort maagzuur?", opties: ["1e linie", "2e linie", "3e linie", "Geen: maagzuur is alleen voor de vertering"], goed: 0,
+          waarom: [null, "De 2e linie is inwendig: cellen en stoffen in het lichaam. Maagzuur is een uitscheidingsproduct, een barrière.", "De 3e linie is gericht tegen één antigeen. Maagzuur werkt tegen alles.", "Maagzuur helpt bij de vertering, maar doodt ook ziekteverwekkers: een barrière."] },
+        { vraag: "Wat is het verschil tussen de 2e en de 3e linie bij een tweede infectie met dezelfde bacterie?", opties: ["De 2e linie reageert even sterk als de eerste keer, de 3e linie sneller en sterker.", "Beide linies reageren sneller en sterker.", "De 2e linie reageert sterker, de 3e linie even sterk.", "Beide linies reageren even sterk als de eerste keer."], goed: 0,
+          waarom: [null, "De 2e linie heeft geen geheugen: die blijft gelijk.", "Het is andersom: alleen de 3e linie heeft geheugencellen.", "De 3e linie heeft geheugencellen en reageert dus wel sterker."] },
         { vraag: "Welke cel maakt antistoffen?", opties: ["Plasmacel", "T-helpercel", "Macrofaag", "Cytotoxische T-cel"], goed: 0,
           waarom: [null, "T-helpercellen activeren andere cellen, ze maken geen antistoffen.", "Een macrofaag neemt ziekteverwekkers op en presenteert antigenen.", "Een Tc-cel doodt geïnfecteerde cellen."] },
         { vraag: "Waarom word je bij een tweede besmetting met hetzelfde virus meestal niet ziek?", opties: ["Geheugencellen zorgen voor een snellere en sterkere afweerreactie.", "De antistoffen van de eerste keer zitten nog in grote hoeveelheden in je bloed.", "Het virus is na de eerste keer verzwakt.", "Macrofagen hebben het virus onthouden."], goed: 0,
