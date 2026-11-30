@@ -66,6 +66,7 @@
 <script src="oefenen/content/tryout1-grafieken.js"></script>
 <script src="oefenen/content/tryout1-rekenen.js"></script>
 <script src="oefenen/content/tryout1-structuur.js"></script>
+<script src="oefenen/content/tryout1-uitleg.js"></script>
 <script>
 (() => {
   // Thema's en onderdelen. Nieuw thema (try-out 2): voeg hier een regel toe.
@@ -74,6 +75,11 @@
   ];
   const ONDERDELEN = [
     { id: "", naam: "Geheel met menu", uitleg: "Leerlingen kiezen zelf een onderdeel uit het menu." },
+    { id: "uitleg", naam: "Uitleg: de basis (alle vier)", label: "ET12 · ET16 · ET18", uitleg: "Uitleg met Binas-verwijzing en checkvragen: afweer, virussen, bacteriën en antibiotica, thermoregulatie." },
+    { id: "uitleg:afweer", naam: "Uitleg: afweer", label: "ET16 · Binas 84I–84M", uitleg: "Alleen dit onderwerp, zonder navigatie naar de andere." },
+    { id: "uitleg:virus", naam: "Uitleg: virussen", label: "ET12 · Binas 77", uitleg: "Alleen dit onderwerp." },
+    { id: "uitleg:bacterie", naam: "Uitleg: bacteriën en antibiotica", label: "ET12 · Binas 79", uitleg: "Alleen dit onderwerp." },
+    { id: "uitleg:thermo", naam: "Uitleg: thermoregulatie", label: "ET18.3", uitleg: "Alleen dit onderwerp." },
     { id: "keten", naam: "Ketenpuzzel", label: "C21 · C24 · C27", uitleg: "Oorzaak-gevolgketens bouwen, foute schakels eruit (vwo: ook organisatieniveaus)." },
     { id: "systeem", naam: "Schema's: systemen en regelkringen", label: "C23 · C26", uitleg: "Systeemdiagrammen en regelkringen invullen; vragen over verstoring, emergentie, terugkoppeling." },
     { id: "grafiek", naam: "Grafieken en patronen", label: "C20 · E38 · E39 · C22", uitleg: "Patronen herkennen, aflezen (ook log-as), verdubbelingstijd, doorrekenen. Steeds andere getallen." },
@@ -86,7 +92,7 @@
 
   const link = (thema, niveau, onderdeel) => {
     const p = new URLSearchParams({ thema, niveau });
-    if (onderdeel) p.set("onderdeel", onderdeel);
+    if (onderdeel) { const [od, deel] = onderdeel.split(":"); p.set("onderdeel", od); if (deel) p.set("deel", deel); }
     return basis + "?" + p.toString();
   };
   const embed = (url, titel) => `<iframe src="${url}" width="100%" height="${document.getElementById("hoogte").value || 900}" style="border:0" title="${titel}" loading="lazy"></iframe>`;
@@ -194,7 +200,20 @@
     const niv = document.querySelector('input[name="niv"]:checked').value;
     const lijst = document.getElementById("inhoudlijst");
     const groep = (titel, items) => { const d = el("details", { class: "onderdeel" }, el("summary", {}, `${titel} (${items.length})`)); items.forEach((i) => d.append(i)); return d; };
+    const rt = (s) => String(s).split(/\*\*(.+?)\*\*/).map((x, i) => (i % 2 ? el("b", {}, x) : x));
+    const uitItem = (t) => el("div", { class: "item" },
+      el("h3", {}, `${t.titel}`), el("div", { class: "meta" }, `${t.eindterm}${t.binas ? " · " + t.binas : ""}`),
+      el("div", { class: "ctx" }, t.intro),
+      t.blokken.filter((b) => !b.niveaus || b.niveaus.includes(niv)).map((b) => el("div", { style: "margin-top:8px" }, el("b", {}, b.kop + (b.niveaus && b.niveaus.length === 1 ? " (vwo)" : "")),
+        b.tekst ? b.tekst.map((x) => el("p", {}, rt(x))) : null,
+        b.lijst ? el("ul", {}, b.lijst.map((x) => el("li", {}, rt(x)))) : null,
+        b.stappen ? el("ol", {}, b.stappen.map((x) => el("li", {}, rt(x)))) : null,
+        b.tabel ? el("table", {}, el("tr", {}, b.tabel.kolommen.map((k) => el("th", {}, k))), b.tabel.rijen.map((r) => el("tr", {}, r.map((c) => el("td", {}, rt(c)))))) : null)),
+      el("div", { style: "margin-top:10px" }, el("b", {}, "Checkvragen")),
+      t.check.filter((q) => !q.niveaus || q.niveaus.includes(niv)).map((q) => el("div", { style: "margin-top:6px" }, q.vraag,
+        el("ul", {}, q.opties.map((o, i) => el("li", { class: i === q.goed ? "goed" : "" }, o, i === q.goed ? "  ✓" : el("span", { class: "fout" }, `  — ${q.waarom[i]}`)))))));
     lijst.replaceChildren(
+      groep("Uitleg: de basis", (SET.uitleg || []).map(uitItem)),
       groep("Ketenpuzzel", (SET.ketens || []).filter((k) => k.niveau === niv).map(ketenItem)),
       groep("Schema's: systemen en regelkringen", (SET.diagrammen || []).filter((d) => d.niveaus.includes(niv)).map((d) => schemaItem(d, niv))),
       groep("Grafieken en patronen", (SET.grafieken || []).filter((g) => g.niveaus.includes(niv)).map(generatorItem)),

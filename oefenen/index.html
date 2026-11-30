@@ -216,6 +216,49 @@
   .context, .melding.info { background: var(--acc-licht); }
   .stapinfo, .grens-kop { color: var(--acc); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  /* uitleg */
+  .basisblok { margin-bottom: 14px; border-top: 5px solid var(--acc); }
+  .basiskop { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .basiskop h2 { margin: 0; }
+  .basistegels { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .basistegels.groot { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .basistegel { display: flex; gap: 12px; align-items: center; text-align: left; background: var(--acc-licht); border: 2px solid transparent; border-radius: 14px; padding: 12px; cursor: pointer; transition: transform .12s, border-color .12s; position: relative; color: var(--tekst); font: inherit; }
+  .basistegel:hover, .basistegel:focus-visible { transform: translateY(-2px); border-color: var(--acc); outline: none; }
+  .bt-icoon { font-size: 1.7rem; width: 48px; height: 48px; flex: none; display: grid; place-items: center; background: #fff; border-radius: 12px; box-shadow: 0 4px 10px -6px rgba(0,0,0,.3); }
+  .bt-tekst { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .bt-tekst b { color: var(--ink); }
+  .basistegel .status { align-self: flex-start; }
+  .basistegel .s-nieuw { background: #fff; color: var(--acc); }
+  .label.binas { background: #fff; color: var(--ink); }
+  .uitnav { margin: 12px 0; gap: 8px; }
+  .pil { border: 2px solid var(--acc); background: #fff; color: var(--acc); border-radius: 99px; padding: .35em .9em; font: inherit; font-weight: 700; cursor: pointer; }
+  .pil.actief { background: var(--acc); color: #fff; }
+  .uitintro { font-size: 1.08rem; border-left: 6px solid var(--acc2); }
+  .uitintro p { margin: .2em 0; }
+  .uitblok { margin-top: 12px; }
+  .uitblok h2 { display: flex; align-items: center; gap: .5em; color: var(--ink); }
+  .uitblok h2::before { content: ""; width: 10px; height: 26px; border-radius: 4px; background: linear-gradient(180deg, var(--acc2), var(--acc)); }
+  .vwoblok { background: linear-gradient(180deg, #FBF7FF, #fff); border: 2px dashed #9D7BC7; }
+  .vwoblok h2::before { background: #6A4C93; }
+  .vwolabel { background: #6A4C93; color: #fff; font-size: .72rem; padding: .15em .6em; border-radius: 99px; text-transform: uppercase; letter-spacing: .05em; font-family: var(--romp); }
+  .uitlijst li { margin: .35em 0; }
+  .uitstappen { list-style: none; counter-reset: stap; padding: 0; margin: 0; }
+  .uitstappen li { counter-increment: stap; position: relative; padding: 0 0 14px 52px; }
+  .uitstappen li::before { content: counter(stap); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--acc2), var(--acc)); color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 3px 8px -3px var(--acc); }
+  .uitstappen li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 34px; bottom: 2px; width: 2px; background: var(--acc-licht); }
+  .tabelvak { overflow-x: auto; }
+  .uittabel { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 520px; border-radius: 12px; overflow: hidden; }
+  .uittabel th, .uittabel td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lijn); }
+  .uittabel thead th { background: var(--acc); color: #fff; }
+  .uittabel tbody th { background: var(--acc-licht); color: var(--ink); width: 22%; }
+  .uittabel tbody tr:nth-child(even) td { background: #FAFCFC; }
+  .checkvak { margin-top: 14px; border-top: 5px solid var(--goud); }
+  .checkvraag { padding: 12px 0; border-top: 1px solid var(--lijn); }
+  .cv-vraag { font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .cv-opties { display: grid; gap: 6px; margin-bottom: 8px; }
+  .optie.grijs { opacity: .55; }
+  .checkeind { margin-top: 12px; background: var(--acc-licht); border-radius: 14px; padding: 14px 16px; }
+  .checkeind h3 { margin: 0 0 10px; }
   /* systeemdiagram */
   .sysdiag { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ext { align-self: center; text-align: center; width: min(320px, 100%); }
@@ -276,6 +319,7 @@
 <script src="content/tryout1-rekenen.js"></script>
 <script src="content/tryout1-structuur.js"></script>
 <script src="content/tryout1-regelkringen.js"></script>
+<script src="content/tryout1-uitleg.js"></script>
 
 <script>
 (() => {
@@ -314,8 +358,8 @@
   const set = sets.find((s) => s.id === params.get("thema")) || sets[0];
   let niveau = ["havo", "vwo"].includes(params.get("niveau")) ? params.get("niveau") : null;
   const niveauVast = !!niveau;
-  const vastOnderdeel = ["keten", "systeem", "grafiek", "reken", "structuur", "denkwijze"].includes(params.get("onderdeel")) ? params.get("onderdeel") : null;
-  const naarStart = () => (vastOnderdeel === "keten" ? start() : vastOnderdeel === "systeem" ? sysStart() : vastOnderdeel && GEN[vastOnderdeel] ? GEN[vastOnderdeel].start() : menu());
+  const vastOnderdeel = ["uitleg", "keten", "systeem", "grafiek", "reken", "structuur", "denkwijze"].includes(params.get("onderdeel")) ? params.get("onderdeel") : null;
+  const naarStart = () => (vastOnderdeel === "uitleg" ? (params.get("deel") ? uitlegThema(params.get("deel")) : uitlegOverzicht()) : vastOnderdeel === "keten" ? start() : vastOnderdeel === "systeem" ? sysStart() : vastOnderdeel && GEN[vastOnderdeel] ? GEN[vastOnderdeel].start() : menu());
   const menuKnop = () => (vastOnderdeel ? null : h("button", { class: "knop tweede klein-knop", onclick: menu }, "← Menu"));
 
   let ketens = [], sleutel = "", voortgang = null;
@@ -329,6 +373,7 @@
     laadSys();
     Object.values(GEN).forEach((o) => o.laad());
     laadTotaal();
+    laadUitleg();
   }
   const bewaar = () => opslag.schrijf(sleutel, voortgang);
   const aantalBeheerst = () => ketens.filter((k) => voortgang.k[k.id].beheerst).length;
@@ -343,6 +388,7 @@
     reken: { icoon: "🧮", acc: "#C47F00", acc2: "#F2B632", licht: "#FCF3DD" },
     structuur: { icoon: "🔬", acc: "#2B8A3E", acc2: "#69C07A", licht: "#E7F5EA" },
     denkwijze: { icoon: "🧭", acc: "#C2255C", acc2: "#F06595", licht: "#FBE7EF" },
+    uitleg: { icoon: "📖", acc: "#0B7285", acc2: "#22B8CF", licht: "#E3F6F9" },
   };
   const TITEL_CODE = { "Ketenpuzzel": "keten", "Schema's: systemen en regelkringen": "systeem" };
   const stijlVar = (code) => { const s = STIJL[code] || STIJL.keten; return `--acc:${s.acc};--acc2:${s.acc2};--acc-licht:${s.licht}`; };
@@ -689,6 +735,11 @@
     const d = vandaag(); if (!tot.dagen.includes(d)) tot.dagen = tot.dagen.concat(d).slice(-90);
     totBewaar();
   }
+  function totPunten(pt) {
+    tot.punten += pt;
+    const d = vandaag(); if (!tot.dagen.includes(d)) tot.dagen = tot.dagen.concat(d).slice(-90);
+    totBewaar();
+  }
   function dagenOpRij() {
     const set_ = new Set(tot.dagen); let n = 0; const t = new Date();
     if (!set_.has(vandaag())) t.setDate(t.getDate() - 1);   // vandaag nog niet geoefend: reeks telt t/m gisteren
@@ -779,6 +830,7 @@
             h("button", { class: "knop groot", onclick: aanrader.start }, `${aanrader.icoon} ${aanrader.titel}`),
             h("div", { class: "klein", style: "margin-top:6px" }, vandaagGedaan ? "Je hebt vandaag al geoefend. Eén ronde extra?" : reeks ? `Oefen vandaag om je reeks van ${reeks} ${reeks === 1 ? "dag" : "dagen"} vast te houden.` : "Eén ronde duurt ongeveer 5 minuten."))
           : h("div", { class: "melding top" }, "Je beheerst alles! Herhaal af en toe een ronde om het vers te houden."))),
+      basisBlok(),
       h("div", { class: "kaart dwkaart" },
         h("h2", {}, "Zo sta je ervoor per denk- en werkwijze"),
         h("div", { class: "dwlijst" }, dwCodesLijst.map((c) => {
@@ -792,6 +844,139 @@
         h("div", { class: "klein" }, "Code voor Learnbeat (totaaloverzicht):"), h("div", { class: "code" }, code),
         h("p", { class: "klein", style: "margin:10px 0 0" }, "Je voortgang wordt alleen in deze browser op dit apparaat bewaard. Op een ander apparaat, in een privévenster of na het wissen van je browsergegevens begin je opnieuw."),
         !niveauVast ? h("div", { class: "rij", style: "margin-top:10px" }, h("button", { class: "knop tweede", onclick: niveauScherm }, "Ander niveau")) : ""));
+  }
+
+  // =====================================================================
+  // UITLEG: basiskennis met Binas-verwijzing en checkvragen
+  // =====================================================================
+  let uitSleutel = "", uitVg = null;
+  const THEMAS_U = () => set.uitleg || [];
+  function laadUitleg() {
+    uitSleutel = `uitleg:v1:${set.id}:${niveau}`;
+    uitVg = opslag.lees(uitSleutel) || { t: {} };
+    THEMAS_U().forEach((t) => { if (!uitVg.t[t.id]) uitVg.t[t.id] = { gelezen: false, best: 0 }; });
+  }
+  const uitBewaar = () => opslag.schrijf(uitSleutel, uitVg);
+  const rt = (s) => String(s).split(/\*\*(.+?)\*\*/).map((x, i) => (i % 2 ? h("b", {}, x) : x));
+  const voorNiveau = (x) => !x.niveaus || x.niveaus.includes(niveau);
+  const checkVragen = (t) => t.check.filter(voorNiveau);
+  function uitStatus(t) {
+    const v = uitVg.t[t.id], n = checkVragen(t).length;
+    if (v.best === n) return { tekst: `✓ check ${n}/${n}`, klasse: "s-klaar" };
+    if (v.best > 0) return { tekst: `check ${v.best}/${n}`, klasse: "s-bezig" };
+    if (v.gelezen) return { tekst: "bekeken", klasse: "s-bezig" };
+    return { tekst: "nieuw", klasse: "s-nieuw" };
+  }
+  function basisBlok() {
+    const lijst = THEMAS_U(); if (!lijst.length) return "";
+    return h("div", { class: "kaart basisblok", style: stijlVar("uitleg") },
+      h("div", { class: "basiskop" },
+        h("div", {}, h("h2", {}, "📖 Eerst de basis op orde"), h("div", { class: "klein" }, "Korte uitleg met verwijzing naar Binas, en een check of je het snapt.")),
+        h("button", { class: "knop tweede klein-knop", onclick: () => uitlegOverzicht() }, "Alle uitleg")),
+      h("div", { class: "basistegels" }, lijst.map((t) => {
+        const s = uitStatus(t);
+        return h("button", { class: "basistegel", onclick: () => uitlegThema(t.id) },
+          h("span", { class: "bt-icoon", "aria-hidden": "true" }, t.icoon),
+          h("span", { class: "bt-tekst" }, h("b", {}, t.titel), h("span", { class: "klein" }, t.binas || t.eindterm)),
+          h("span", { class: "status " + s.klasse }, s.tekst));
+      })));
+  }
+  function uitBanner(titel, sub, icoon, extra) {
+    document.documentElement.setAttribute("style", stijlVar("uitleg"));
+    return h("div", { class: "kopbalk banner" },
+      h("div", { class: "bn-icoon", "aria-hidden": "true" }, icoon),
+      h("div", { style: "flex:1;min-width:200px" },
+        h("h1", {}, titel),
+        h("div", { class: "rij" }, h("span", { class: "label" }, niveau.toUpperCase()), extra || "", h("span", { class: "klein" }, sub))));
+  }
+  function uitlegOverzicht() {
+    const terug = vastOnderdeel ? "" : h("div", { class: "rij", style: "margin-bottom:10px" }, menuKnop());
+    $app.replaceChildren(
+      uitBanner("Uitleg: de basis", set.titel, "📖"),
+      h("div", { class: "kaart" }, terug,
+        h("p", {}, "Kies een onderwerp. Lees de uitleg, zoek de tabel op in Binas en doe daarna de check. Haal je alles goed, dan ben je klaar voor de oefeningen."),
+        h("div", { class: "basistegels groot" }, THEMAS_U().map((t) => {
+          const s = uitStatus(t);
+          return h("button", { class: "basistegel", onclick: () => uitlegThema(t.id) },
+            h("span", { class: "bt-icoon", "aria-hidden": "true" }, t.icoon),
+            h("span", { class: "bt-tekst" }, h("b", {}, t.titel), h("span", { class: "klein" }, t.intro)),
+            h("span", { class: "status " + s.klasse }, s.tekst));
+        }))));
+    scrollTo(0, 0);
+  }
+  function blokEl(b) {
+    const vwo = b.niveaus && b.niveaus.length === 1 && b.niveaus[0] === "vwo";
+    const inhoud = [];
+    if (b.tekst) b.tekst.forEach((p) => inhoud.push(h("p", {}, rt(p))));
+    if (b.lijst) inhoud.push(h("ul", { class: "uitlijst" }, b.lijst.map((x) => h("li", {}, rt(x)))));
+    if (b.stappen) inhoud.push(h("ol", { class: "uitstappen" }, b.stappen.map((x) => h("li", {}, h("span", {}, rt(x))))));
+    if (b.tabel) inhoud.push(h("div", { class: "tabelvak" }, h("table", { class: "uittabel" },
+      h("thead", {}, h("tr", {}, b.tabel.kolommen.map((k) => h("th", {}, k)))),
+      h("tbody", {}, b.tabel.rijen.map((r) => h("tr", {}, r.map((c, i) => (i === 0 ? h("th", {}, rt(c)) : h("td", {}, rt(c))))))))));
+    return h("section", { class: "kaart uitblok" + (vwo ? " vwoblok" : "") }, h("h2", {}, b.kop, vwo ? h("span", { class: "vwolabel" }, "vwo") : ""), inhoud);
+  }
+  function uitlegThema(id) {
+    const t = THEMAS_U().find((x) => x.id === id) || THEMAS_U()[0];
+    if (!t) return menu();
+    uitVg.t[t.id].gelezen = true; uitBewaar();
+    const vastDeel = vastOnderdeel === "uitleg" && params.get("deel");
+    const nav = vastDeel ? "" : h("div", { class: "rij uitnav" },
+      vastOnderdeel ? h("button", { class: "knop tweede klein-knop", onclick: uitlegOverzicht }, "← Overzicht") : menuKnop(),
+      THEMAS_U().map((x) => h("button", { class: "pil" + (x.id === t.id ? " actief" : ""), onclick: () => uitlegThema(x.id) }, `${x.icoon} ${x.titel}`)));
+    const binas = t.binas ? h("span", { class: "label binas" }, "📘 " + t.binas) : "";
+    $app.replaceChildren(
+      uitBanner(t.titel, set.titel, t.icoon, [h("span", { class: "label licht" }, t.eindterm), binas]),
+      nav,
+      h("div", { class: "kaart uitintro" }, h("p", {}, rt(t.intro)), t.binas ? h("p", { class: "klein" }, `Leg ${t.binas} ernaast tijdens het lezen.`) : ""),
+      ...t.blokken.filter(voorNiveau).map(blokEl),
+      checkEl(t));
+    scrollTo(0, 0);
+  }
+  function checkEl(t) {
+    const vragen = checkVragen(t).map((q) => {
+      const volgorde = schud(q.opties.map((_, i) => i));
+      return { q, volgorde, gekozen: null };
+    });
+    const vak = h("section", { class: "kaart checkvak" });
+    const teken = () => {
+      const klaar = vragen.every((v) => v.gekozen !== null);
+      const score = vragen.filter((v) => v.gekozen === v.q.goed).length;
+      vak.replaceChildren(
+        h("h2", {}, "✅ Check jezelf"),
+        h("p", { class: "klein" }, "Kies steeds het beste antwoord. Je ziet meteen of het klopt en waarom."),
+        ...vragen.map((v, n) => h("div", { class: "checkvraag" },
+          h("div", { class: "cv-vraag" }, `${n + 1}. `, rt(v.q.vraag)),
+          h("div", { class: "cv-opties" }, v.volgorde.map((i) => {
+            const isGoed = i === v.q.goed, gekozen = v.gekozen === i;
+            const klasse = "optie" + (v.gekozen === null ? "" : isGoed ? " goed" : gekozen ? " fout" : " grijs");
+            return h("button", { class: klasse, disabled: v.gekozen !== null, onclick: () => { v.gekozen = i; teken(); } }, v.q.opties[i]);
+          })),
+          v.gekozen === null ? "" : h("div", { class: "melding " + (v.gekozen === v.q.goed ? "top" : "let") },
+            v.gekozen === v.q.goed ? "Goed! " : "Niet goed. ",
+            v.gekozen === v.q.goed ? "" : (v.q.waarom[v.gekozen] || ""), v.gekozen === v.q.goed ? "" : ` Het goede antwoord: ${v.q.opties[v.q.goed]}`))),
+        klaar ? eindCheck(t, score, vragen.length) : "");
+    };
+    teken();
+    return vak;
+  }
+  function eindCheck(t, score, n) {
+    const v = uitVg.t[t.id];
+    if (!v._verwerkt) {
+      const winst = Math.max(0, score - v.best);
+      if (score > v.best) v.best = score;
+      uitBewaar();
+      if (winst) totPunten(winst);
+    }
+    const code = `${niveau === "havo" ? "H" : "V"} · uitleg ${t.titel.toLowerCase()} · check ${score}/${n}`;
+    if (score === n) setTimeout(() => feest(80), 100);
+    const volgende = THEMAS_U()[(THEMAS_U().indexOf(t) + 1) % THEMAS_U().length];
+    return h("div", { class: "checkeind" },
+      h("h3", {}, score === n ? "Alles goed! Je basis is op orde." : `${score} van ${n} goed. Lees de uitleg bij je fouten nog eens en probeer het opnieuw.`),
+      h("div", { class: "rij" },
+        h("button", { class: "knop", onclick: () => uitlegThema(t.id) }, "Check opnieuw"),
+        params.get("deel") ? "" : h("button", { class: "knop tweede", onclick: () => uitlegThema(volgende.id) }, `Volgende: ${volgende.titel}`),
+        vastOnderdeel ? "" : h("button", { class: "knop tweede", onclick: menu }, "Naar de oefeningen")),
+      h("div", { class: "klein", style: "margin-top:10px" }, "Code voor Learnbeat:"), h("div", { class: "code" }, code));
   }
 
   // =====================================================================
