@@ -259,6 +259,43 @@
   .optie.grijs { opacity: .55; }
   .checkeind { margin-top: 12px; background: var(--acc-licht); border-radius: 14px; padding: 14px 16px; }
   .checkeind h3 { margin: 0 0 10px; }
+  /* schema afweerlinies */
+  .lschema { --c1: #8A5A2B; --c1l: #F6EDE3; --c2: #E4572E; --c2l: #FDEDE6; --c3: #0B7285; --c3l: #E3F6F9; }
+  .lstrook { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 8px; margin-bottom: 6px; text-align: center; font-weight: 700; font-size: .85rem; }
+  .lstrook > div { border-radius: 10px; padding: 6px; }
+  .lstrook.tijd > div:first-child { background: linear-gradient(90deg, var(--c1l), var(--c2l)); color: #7A2E14; }
+  .lstrook.tijd > div:last-child { background: var(--c3l); color: var(--c3); }
+  .lstrook.waar > div { background: #fff; border: 2px dashed var(--lijn); color: var(--grijs); }
+  .lkolommen { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 8px; }
+  .lkol { border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .lkol.l1 { background: var(--c1l); --k: var(--c1); } .lkol.l2 { background: var(--c2l); --k: var(--c2); } .lkol.l3 { background: var(--c3l); --k: var(--c3); }
+  .lkop { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .licoon { font-size: 1.5rem; width: 42px; height: 42px; display: grid; place-items: center; background: #fff; border-radius: 12px; box-shadow: 0 3px 8px -4px rgba(0,0,0,.3); }
+  .ltitel { font-family: var(--kop); font-weight: 700; font-size: 1.15rem; color: var(--k); line-height: 1.1; }
+  .lsub { font-size: .85rem; font-weight: 700; color: var(--ink); }
+  .lbadges { display: none; gap: 4px; width: 100%; }
+  .lbadges span { font-size: .75rem; background: #fff; color: var(--k); border-radius: 99px; padding: .1em .6em; font-weight: 700; }
+  .leig { margin: 0; padding: 0; list-style: none; font-size: .85rem; }
+  .leig li { padding-left: 1.1em; position: relative; margin: 2px 0; }
+  .leig li::before { content: "•"; position: absolute; left: .2em; color: var(--k); font-weight: 800; }
+  .lchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lchip { font: inherit; font-size: .88rem; text-align: left; background: #fff; color: var(--ink); border: 2px solid transparent; border-radius: 10px; padding: .35em .65em; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: transform .1s, border-color .1s; }
+  .lchip:hover, .lchip:focus-visible { border-color: var(--k); transform: translateY(-1px); outline: none; }
+  .lchip::after { content: " →"; color: var(--k); font-weight: 800; }
+  .lgroepen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lgroep { background: rgba(255,255,255,.55); border-radius: 12px; padding: 8px; }
+  .lgtitel { font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--k); margin-bottom: 6px; }
+  .lvoet { font: inherit; font-weight: 700; background: var(--k); color: #fff; border: 0; border-radius: 10px; padding: .45em .8em; cursor: pointer; align-self: flex-start; }
+  @media (max-width: 760px) {
+    .lstrook { display: none; }
+    .lkolommen { grid-template-columns: 1fr; }
+    .lbadges { display: flex; }
+    .lgroepen { grid-template-columns: 1fr; }
+  }
+  .flits { animation: flits 1.8s ease; border-radius: 8px; }
+  @keyframes flits { 0%, 40% { background: #FFF1B8; box-shadow: 0 0 0 6px #FFF1B8; } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
+  .terugschema { position: fixed; right: 16px; bottom: 16px; z-index: 20; font: inherit; font-weight: 700; background: var(--ink); color: #fff; border: 0; border-radius: 99px; padding: .6em 1em; box-shadow: 0 6px 16px rgba(0,0,0,.25); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s, transform .2s; }
+  .terugschema.zichtbaar { opacity: 1; pointer-events: auto; transform: none; }
   /* systeemdiagram */
   .sysdiag { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ext { align-self: center; text-align: center; width: min(320px, 100%); }
@@ -910,10 +947,35 @@
     if (b.tekst) b.tekst.forEach((p) => inhoud.push(h("p", {}, rt(p))));
     if (b.lijst) inhoud.push(h("ul", { class: "uitlijst" }, b.lijst.map((x) => h("li", {}, rt(x)))));
     if (b.stappen) inhoud.push(h("ol", { class: "uitstappen" }, b.stappen.map((x) => h("li", {}, h("span", {}, rt(x))))));
+    if (b.schema) inhoud.push(schemaLinies(b.schema));
     if (b.tabel) inhoud.push(h("div", { class: "tabelvak" }, h("table", { class: "uittabel" },
       h("thead", {}, h("tr", {}, b.tabel.kolommen.map((k) => h("th", {}, k)))),
       h("tbody", {}, b.tabel.rijen.map((r) => h("tr", {}, r.map((c, i) => (i === 0 ? h("th", {}, rt(c)) : h("td", {}, rt(c))))))))));
-    return h("section", { class: "kaart uitblok" + (vwo ? " vwoblok" : "") }, h("h2", {}, b.kop, vwo ? h("span", { class: "vwolabel" }, "vwo") : ""), inhoud);
+    return h("section", { class: "kaart uitblok" + (vwo ? " vwoblok" : ""), id: b.anker ? "blok-" + b.anker : null }, h("h2", {}, b.kop, vwo ? h("span", { class: "vwolabel" }, "vwo") : ""), inhoud);
+  }
+  function springNaar(it) {
+    const blok = document.getElementById("blok-" + it.naar); if (!blok) return;
+    let doel = blok;
+    if (it.zoek) { const kand = [...blok.querySelectorAll("li, p")].find((x) => x.textContent.includes(it.zoek)); if (kand) doel = kand; }
+    doel.scrollIntoView({ behavior: rustig() ? "auto" : "smooth", block: "center" });
+    doel.classList.remove("flits"); void doel.offsetWidth; doel.classList.add("flits");
+    const terug = document.getElementById("terugschema"); if (terug) terug.classList.add("zichtbaar");
+  }
+  function schemaLinies(s) {
+    const chip = (it) => h("button", { class: "lchip", onclick: () => springNaar(it) }, it.t);
+    const strook = (cellen, klasse) => h("div", { class: "lstrook " + klasse }, cellen.map((c) => h("div", { style: `grid-column: span ${c.span}` }, c.tekst)));
+    const kol = (k, i) => h("div", { class: `lkol l${i + 1}` },
+      h("div", { class: "lkop" },
+        h("span", { class: "licoon", "aria-hidden": "true" }, k.icoon),
+        h("div", {}, h("div", { class: "ltitel" }, k.titel), h("div", { class: "lsub" }, k.sub)),
+        h("div", { class: "lbadges" }, h("span", {}, "⏱ " + k.tijd), h("span", {}, k.waar))),
+      h("ul", { class: "leig" }, k.eig.map((e) => h("li", {}, e))),
+      k.items ? h("div", { class: "lchips" }, k.items.map(chip)) : "",
+      k.groepen ? h("div", { class: "lgroepen" }, k.groepen.map((g) => h("div", { class: "lgroep" }, h("div", { class: "lgtitel" }, g.titel), h("div", { class: "lchips" }, g.items.map(chip))))) : "",
+      k.voet ? h("button", { class: "lvoet", onclick: () => springNaar(k.voet) }, "↻ " + k.voet.t) : "");
+    return h("div", { class: "lschema", id: "schema-linies" },
+      strook(s.tijd, "tijd"), strook(s.waar, "waar"),
+      h("div", { class: "lkolommen" }, s.kolommen.map(kol)));
   }
   function uitlegThema(id) {
     const t = THEMAS_U().find((x) => x.id === id) || THEMAS_U()[0];
@@ -929,7 +991,8 @@
       nav,
       h("div", { class: "kaart uitintro" }, h("p", {}, rt(t.intro)), t.binas ? h("p", { class: "klein" }, `Leg ${t.binas} ernaast tijdens het lezen.`) : ""),
       ...t.blokken.filter(voorNiveau).map(blokEl),
-      checkEl(t));
+      checkEl(t),
+      t.blokken.some((b) => b.schema) ? h("button", { id: "terugschema", class: "terugschema", onclick: () => { document.getElementById("schema-linies").scrollIntoView({ behavior: rustig() ? "auto" : "smooth", block: "start" }); document.getElementById("terugschema").classList.remove("zichtbaar"); } }, "↑ terug naar het schema") : "");
     scrollTo(0, 0);
   }
   function checkEl(t) {

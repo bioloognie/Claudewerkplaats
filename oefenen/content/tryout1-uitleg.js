@@ -9,21 +9,28 @@
       id: "afweer", titel: "Afweer", icoon: "🛡️", binas: "Binas 84I t/m 84M", eindterm: "ET16",
       intro: "Je lichaam verdedigt zich in drie linies. De 1e linie (barrières) en de 2e linie (aangeboren afweersysteem) zijn binnen 0 tot 12 uur actief. De 3e linie (verworven afweersysteem) heeft 1 tot 7 dagen nodig, maar valt gericht aan en onthoudt de ziekteverwekker.",
       blokken: [
-        { kop: "Drie afweerlinies", tabel: { kolommen: ["", "1e linie", "2e linie", "3e linie"], rijen: [
-          ["Waar?", "uitwendig", "inwendig", "inwendig"],
-          ["Wat?", "passieve barrières", "aangeboren afweersysteem", "verworven afweersysteem"],
-          ["Actief binnen", "0 tot 12 uur", "0 tot 12 uur", "1 tot 7 dagen"],
-          ["Valt aan", "alles wat binnen wil komen", "meerdere typen ziekteverwekkers", "één type ziekteverwekker (één antigeen)"],
-          ["Na herhaalde infectie", "blijft gelijk", "blijft gelijk", "neemt toe: geheugencellen"],
-          ["Voorbeelden", "huid, slijmvliezen, maagzuur, trilharen", "fagocytose, complement, interferonen, koorts", "cellulaire afweer (T-cellen) en humorale afweer (B-cellen, antistoffen)"],
-        ] } },
-        { kop: "1e linie: barrières (uitwendig)", lijst: [
+        { kop: "Drie afweerlinies", tekst: ["Klik op een onderdeel in het schema om naar de uitleg te gaan."], schema: {
+          tijd: [{ tekst: "actief binnen 0 tot 12 uur", span: 2 }, { tekst: "actief binnen 1 tot 7 dagen", span: 1 }],
+          waar: [{ tekst: "uitwendig", span: 1 }, { tekst: "inwendig", span: 2 }],
+          kolommen: [
+            { titel: "1e linie", sub: "passieve barrières", icoon: "🧱", tijd: "0–12 uur", waar: "uitwendig", eig: ["houdt alles tegen", "blijft gelijk bij herhaling"],
+              items: [{ t: "huid", naar: "barriere", zoek: "Huid" }, { t: "slijmvliezen", naar: "barriere", zoek: "Slijmvliezen" }, { t: "speeksel, talg, tranen, zweet, urine", naar: "barriere", zoek: "Uitscheidingsproducten" }, { t: "maagzuur", naar: "barriere", zoek: "maagzuur" }, { t: "neushaar en trilharen", naar: "barriere", zoek: "Neushaar" }] },
+            { titel: "2e linie", sub: "aangeboren afweersysteem", icoon: "🔥", tijd: "0–12 uur", waar: "inwendig", eig: ["valt meerdere typen aan", "blijft gelijk bij herhaling"],
+              items: [{ t: "fagocytose: macrofagen, granulocyten, dendritische cellen", naar: "aangeboren", zoek: "Fagocytose" }, { t: "antigeen presenteren", naar: "aangeboren", zoek: "presenteren" }, { t: "NK-cellen", naar: "aangeboren", zoek: "Natural killer" }, { t: "mestcellen", naar: "aangeboren", zoek: "Mestcellen" }, { t: "complementeiwitten en interferonen", naar: "aangeboren", zoek: "Antimicrobiële" }, { t: "ontsteking", naar: "aangeboren", zoek: "Ontstekingsreactie" }, { t: "koorts", naar: "aangeboren", zoek: "Koorts" }] },
+            { titel: "3e linie", sub: "verworven afweersysteem", icoon: "🎯", tijd: "1–7 dagen", waar: "inwendig", eig: ["valt één type aan", "neemt toe bij herhaling"],
+              groepen: [
+                { titel: "cellulaire afweer", items: [{ t: "T-helpercellen", naar: "verworven", zoek: "T-helpercel met" }, { t: "cytotoxische T-cellen", naar: "verworven", zoek: "cytotoxische T-cellen" }, { t: "T-geheugencellen", naar: "verworven", zoek: "Ook T-helpercellen" }] },
+                { titel: "humorale afweer", items: [{ t: "B-cellen", naar: "verworven", zoek: "activeren B-cellen" }, { t: "plasmacellen en antistoffen", naar: "verworven", zoek: "Antistoffen" }, { t: "B-geheugencellen", naar: "verworven", zoek: "B-geheugencellen" }] },
+              ],
+              voet: { t: "tweede keer: sneller en sterker", naar: "tweede" } },
+          ] } },
+        { kop: "1e linie: barrières (uitwendig)", anker: "barriere", lijst: [
           "**Huid**: de dode hoornlaag sluit goed af; ziekteverwekkers komen er niet doorheen zolang de huid heel is.",
           "**Slijmvliezen** van luchtwegen, spijsverteringskanaal, urinewegen en vagina: slijm vangt ziekteverwekkers en stof.",
           "**Uitscheidingsproducten**: speeksel, talg, tranen, transpiratie en urine spoelen weg of bevatten stoffen die bacteriën aantasten; **maagzuur** doodt de meeste ziekteverwekkers in voedsel door de lage pH.",
           "**Neushaar** filtert de lucht; **trilharen** in de luchtwegen voeren slijm met ziekteverwekkers af naar de keel.",
         ] },
-        { kop: "2e linie: aangeboren afweersysteem (inwendig)", lijst: [
+        { kop: "2e linie: aangeboren afweersysteem (inwendig)", anker: "aangeboren", lijst: [
           "**Fagocytose**: macrofagen, granulocyten en dendritische cellen herkennen lichaamsvreemde cellen, schimmels, bacteriën en virussen, nemen ze op en breken ze af met enzymen uit lysosomen.",
           "Macrofagen (en dendritische cellen) **presenteren** daarna stukjes van de ziekteverwekker, de **antigenen**, aan T-helpercellen. Zo start de 3e linie.",
           "**Natural killer-cellen (NK-cellen)** doden geïnfecteerde lichaamscellen en kankercellen. **Mestcellen** geven bij een ontsteking stoffen zoals histamine af.",
@@ -35,7 +42,7 @@
           "**Macrofagen en dendritische cellen** breken de ziekteverwekker af in lysosomen en presenteren de peptide-antigenen op **MHC-II**.",
           "De **lymfe** vervoert deze antigeen-presenterende cellen en ziekteverwekkers naar de **lymfeknopen**. Daar worden passende T-helpercellen geactiveerd.",
         ] },
-        { kop: "3e linie: verworven afweer stap voor stap", tekst: ["De 3e linie bestaat uit de **cellulaire afweer** (T-cellen die zelf aanvallen) en de **humorale afweer** (B-cellen en de antistoffen in het bloed)."], stappen: [
+        { kop: "3e linie: verworven afweer stap voor stap", anker: "verworven", tekst: ["De 3e linie bestaat uit de **cellulaire afweer** (T-cellen die zelf aanvallen) en de **humorale afweer** (B-cellen en de antistoffen in het bloed)."], stappen: [
           "Een macrofaag presenteert een antigeen. Alleen de **T-helpercel met een passende receptor** wordt geactiveerd en gaat delen.",
           "T-helpercellen activeren **B-cellen** die hetzelfde antigeen herkennen. Die delen en worden deels **plasmacellen** (maken antistoffen) en deels **B-geheugencellen**.",
           "T-helpercellen activeren ook **cytotoxische T-cellen** (Tc-cellen). Die doden geïnfecteerde of afwijkende lichaamscellen.",
@@ -48,7 +55,7 @@
           "Een cytotoxische T-cel herkent een geïnfecteerde cel aan het antigeen op **MHC-I** en laat die cel kapotgaan (lyseren). Elke lichaamscel met een kern heeft MHC-I.",
           "Antistoffen (immunoglobulinen) markeren antigenen, zodat macrofagen ze beter herkennen en opruimen.",
         ] },
-        { kop: "Tweede keer: sneller en sterker", tekst: [
+        { kop: "Tweede keer: sneller en sterker", anker: "tweede", tekst: [
           "Bij de **primaire reactie** (eerste contact) duurt het enkele dagen tot een week voordat de 3e linie goed op gang is. In die tijd word je vaak ziek.",
           "Bij de **secundaire reactie** (tweede contact) zijn er al geheugencellen. Die reageren **sneller en sterker**: er komen binnen enkele dagen veel meer antistoffen. Vaak merk je niets van de infectie. Je bent **immuun**.",
         ] },

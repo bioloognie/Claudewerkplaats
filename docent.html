@@ -208,6 +208,7 @@
         b.tekst ? b.tekst.map((x) => el("p", {}, rt(x))) : null,
         b.lijst ? el("ul", {}, b.lijst.map((x) => el("li", {}, rt(x)))) : null,
         b.stappen ? el("ol", {}, b.stappen.map((x) => el("li", {}, rt(x)))) : null,
+        b.schema ? el("ul", {}, b.schema.kolommen.map((k) => el("li", {}, `${k.titel} (${k.sub}, ${k.waar}, ${k.tijd}): `, (k.items || []).concat(...(k.groepen || []).map((g) => g.items)).map((i) => i.t).join(" · ")))) : null,
         b.tabel ? el("table", {}, el("tr", {}, b.tabel.kolommen.map((k) => el("th", {}, k))), b.tabel.rijen.map((r) => el("tr", {}, r.map((c) => el("td", {}, rt(c)))))) : null)),
       el("div", { style: "margin-top:10px" }, el("b", {}, "Checkvragen")),
       t.check.filter((q) => !q.niveaus || q.niveaus.includes(niv)).map((q) => el("div", { style: "margin-top:6px" }, q.vraag,
