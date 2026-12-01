@@ -319,6 +319,26 @@
   .bm-regel input { transform: scale(1.25); }
   .bm-pt { flex: none; font-weight: 800; font-size: .8rem; background: #fff; color: var(--acc); border-radius: 99px; padding: .1em .55em; }
   .bmodel li.r-ja { background: rgba(43,138,62,.08); border-radius: 8px; }
+  /* brede schermen */
+  #app[data-breedte="breed"] { max-width: 1320px; }
+  #app[data-breedte="uitleg"] { max-width: 1260px; }
+  .menurij { display: grid; gap: 0 14px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 1180px) {
+    #app[data-breedte="breed"] .menurij { grid-template-columns: 1fr 1fr; }
+    #app[data-breedte="breed"] .dwlijst { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  }
+  .uittoc { display: none; }
+  @media (min-width: 1180px) {
+    .uitgrid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .uitgrid .uitinhoud > .kaart:first-child { margin-top: 0; }
+    .uittoc { display: block; position: sticky; top: 16px; margin: 0; padding: 14px 10px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  }
+  .toc-kop { font-family: var(--kop); font-weight: 700; color: var(--acc); padding: 0 8px 8px; }
+  .uittoc ol { list-style: none; margin: 0; padding: 0; }
+  .uittoc button { font: inherit; font-size: .88rem; text-align: left; width: 100%; background: none; border: 0; border-left: 3px solid transparent; padding: 6px 8px; color: var(--tekst); cursor: pointer; border-radius: 0 8px 8px 0; }
+  .uittoc button:hover { background: var(--acc-licht); }
+  .uittoc button.actief { border-left-color: var(--acc); background: var(--acc-licht); font-weight: 700; color: var(--ink); }
+  .uittoc .toc-check { margin-top: 6px; font-weight: 700; }
   /* systeemdiagram */
   .sysdiag { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ext { align-self: center; text-align: center; width: min(320px, 100%); }
@@ -457,6 +477,7 @@
   function kopAlg(titel, label, b, n, eenheid) {
     const code = TITEL_CODE[titel] || (Object.values(GEN).find((o) => o.cfg.titel === titel) || { cfg: {} }).cfg.code;
     document.documentElement.setAttribute("style", stijlVar(code));
+    $app.dataset.breedte = "";
     return h("div", { class: "kopbalk banner" },
       h("div", { class: "bn-icoon", "aria-hidden": "true" }, (STIJL[code] || {}).icoon || "★"),
       h("div", { style: "flex:1;min-width:200px" },
@@ -857,6 +878,7 @@
     const ri = rangVan(tot.punten), rang = RANGEN[ri][1], volgende = RANGEN[ri + 1];
     const nieuwRang = ri > (tot.rangGezien || 0); if (nieuwRang) { tot.rangGezien = ri; totBewaar(); setTimeout(() => feest(120), 200); }
     document.documentElement.removeAttribute("style");
+    $app.dataset.breedte = "breed";
     const reeks = dagenOpRij(), vandaagGedaan = tot.dagen.includes(vandaag());
     // aanrader: ga verder waar je was; anders het onderdeel met het laagste percentage
     const open = lijst.filter((x) => x.b < x.n);
@@ -892,7 +914,7 @@
             h("button", { class: "knop groot", onclick: aanrader.start }, `${aanrader.icoon} ${aanrader.titel}`),
             h("div", { class: "klein", style: "margin-top:6px" }, vandaagGedaan ? "Je hebt vandaag al geoefend. Eén ronde extra?" : reeks ? `Oefen vandaag om je reeks van ${reeks} ${reeks === 1 ? "dag" : "dagen"} vast te houden.` : "Eén ronde duurt ongeveer 5 minuten."))
           : h("div", { class: "melding top" }, "Je beheerst alles! Herhaal af en toe een ronde om het vers te houden."))),
-      basisBlok(),
+      h("div", { class: "menurij" }, basisBlok(),
       h("div", { class: "kaart dwkaart" },
         h("h2", {}, "Zo sta je ervoor per denk- en werkwijze"),
         h("div", { class: "dwlijst" }, dwCodesLijst.map((c) => {
@@ -900,7 +922,7 @@
           return h("div", { class: "dw " + (c[0] === "E" ? "fam-e" : "fam-c") + (f >= 1 ? " vol" : ""), style: `animation-delay:${0.03 * dwCodesLijst.indexOf(c)}s`, title: `${c} ${DW_NAAM[c]}: ${dw[c].b} van ${dw[c].n} beheerst` },
             h("div", { class: "dw-code" }, c), h("div", { class: "dw-naam" }, DW_NAAM[c]),
             h("div", { class: "balk" }, h("div", { style: `width:${100 * f}%` })));
-        }))),
+        })))),
       h("div", { class: "menu" }, lijst.map((x, i) => { const k = menuKaart(x, x === aanrader); k.style.animationDelay = `${0.06 * i}s`; return k; })),
       h("div", { class: "kaart", style: "margin-top:14px" },
         h("div", { class: "klein" }, "Code voor Learnbeat (totaaloverzicht):"), h("div", { class: "code" }, code),
@@ -1078,6 +1100,7 @@
   }
   function uitBanner(titel, sub, icoon, extra) {
     document.documentElement.setAttribute("style", stijlVar("uitleg"));
+    $app.dataset.breedte = "uitleg";
     return h("div", { class: "kopbalk banner" },
       h("div", { class: "bn-icoon", "aria-hidden": "true" }, icoon),
       h("div", { style: "flex:1;min-width:200px" },
@@ -1099,7 +1122,7 @@
         }))));
     scrollTo(0, 0);
   }
-  function blokEl(b) {
+  function blokEl(b, i) {
     const vwo = b.niveaus && b.niveaus.length === 1 && b.niveaus[0] === "vwo";
     const inhoud = [];
     if (b.tekst) b.tekst.forEach((p) => inhoud.push(h("p", {}, rt(p))));
@@ -1109,7 +1132,7 @@
     if (b.tabel) inhoud.push(h("div", { class: "tabelvak" }, h("table", { class: "uittabel" },
       h("thead", {}, h("tr", {}, b.tabel.kolommen.map((k) => h("th", {}, k)))),
       h("tbody", {}, b.tabel.rijen.map((r) => h("tr", {}, r.map((c, i) => (i === 0 ? h("th", {}, rt(c)) : h("td", {}, rt(c))))))))));
-    return h("section", { class: "kaart uitblok" + (vwo ? " vwoblok" : ""), id: b.anker ? "blok-" + b.anker : null }, h("h2", {}, b.kop, vwo ? h("span", { class: "vwolabel" }, "vwo") : ""), inhoud);
+    return h("section", { class: "kaart uitblok" + (vwo ? " vwoblok" : ""), id: b.anker ? "blok-" + b.anker : "blok-n" + i }, h("h2", {}, b.kop, vwo ? h("span", { class: "vwolabel" }, "vwo") : ""), inhoud);
   }
   function springNaar(it) {
     const blok = document.getElementById("blok-" + it.naar); if (!blok) return;
@@ -1135,6 +1158,26 @@
       strook(s.tijd, "tijd"), strook(s.waar, "waar"),
       h("div", { class: "lkolommen" }, s.kolommen.map(kol)));
   }
+  function uitGrid(t) {
+    const blokken = t.blokken.filter(voorNiveau);
+    const ids = blokken.map((b, i) => (b.anker ? "blok-" + b.anker : "blok-n" + i));
+    const naar = (id) => { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: rustig() ? "auto" : "smooth", block: "start" }); };
+    const links = blokken.map((b, i) => h("li", {}, h("button", { "data-doel": ids[i], onclick: () => naar(ids[i]) }, b.kop.replace(/^Extra voor vwo: /, "vwo: "))))
+      .concat(h("li", {}, h("button", { class: "toc-check", "data-doel": "checkjezelf", onclick: () => naar("checkjezelf") }, "✅ Check jezelf")));
+    const toc = h("nav", { class: "uittoc kaart", "aria-label": "Inhoud van deze uitleg" }, h("div", { class: "toc-kop" }, `${t.icoon} ${t.titel}`), h("ol", {}, links));
+    const check = checkEl(t); check.id = "checkjezelf";
+    const grid = h("div", { class: "uitgrid" }, toc, h("div", { class: "uitinhoud" },
+      h("div", { class: "kaart uitintro" }, h("p", {}, rt(t.intro)), t.binas ? h("p", { class: "klein" }, `Leg ${t.binas} ernaast tijdens het lezen.`) : ""),
+      ...blokken.map(blokEl), check));
+    try {
+      const obs = new IntersectionObserver((items) => items.forEach((it) => {
+        if (!it.isIntersecting) return;
+        toc.querySelectorAll("button").forEach((k) => k.classList.toggle("actief", k.dataset.doel === it.target.id));
+      }), { rootMargin: "-20% 0px -70% 0px" });
+      setTimeout(() => ids.concat("checkjezelf").forEach((id) => { const e = document.getElementById(id); if (e) obs.observe(e); }), 0);
+    } catch (e) { /* geen observer: geen markering */ }
+    return grid;
+  }
   function uitlegThema(id) {
     const t = THEMAS_U().find((x) => x.id === id) || THEMAS_U()[0];
     if (!t) return menu();
@@ -1147,9 +1190,7 @@
     $app.replaceChildren(
       uitBanner(t.titel, set.titel, t.icoon, [h("span", { class: "label licht" }, t.eindterm), binas]),
       nav,
-      h("div", { class: "kaart uitintro" }, h("p", {}, rt(t.intro)), t.binas ? h("p", { class: "klein" }, `Leg ${t.binas} ernaast tijdens het lezen.`) : ""),
-      ...t.blokken.filter(voorNiveau).map(blokEl),
-      checkEl(t),
+      uitGrid(t),
       t.blokken.some((b) => b.schema) ? h("button", { id: "terugschema", class: "terugschema", onclick: () => { document.getElementById("schema-linies").scrollIntoView({ behavior: rustig() ? "auto" : "smooth", block: "start" }); document.getElementById("terugschema").classList.remove("zichtbaar"); } }, "↑ terug naar het schema") : "");
     scrollTo(0, 0);
   }
