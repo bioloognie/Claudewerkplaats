@@ -121,6 +121,38 @@
         model: "Zweet koelt de huid af doordat het verdampt: daarvoor is warmte nodig, die aan de huid wordt onttrokken. In vochtige lucht zit al veel waterdamp, waardoor zweet slecht verdampt. Het zweet druipt eraf en er wordt weinig warmte afgevoerd." },
     ],
   };
+  // Uitgebreide antwoorden: zelf nakijken met een beoordelingsmodel (zoals in de toets)
+  const Z = (o) => Object.assign({ soort: "zelf" }, o);
+  extra.afweer.push(Z({ vraag: "Via een wondje komt een bacterie het lichaam binnen. Beschrijf wat er gebeurt vanaf dat moment tot er antistoffen tegen deze bacterie in het bloed zijn.",
+    criteria: [
+      { t: "De bacterie komt door de 1e linie (huid) en wordt in de 2e linie door macrofagen opgenomen (fagocytose) en afgebroken.", punten: 1 },
+      { t: "Een macrofaag presenteert antigenen van de bacterie aan een T-helpercel met een passende receptor; die wordt geactiveerd.", punten: 1 },
+      { t: "De T-helpercel activeert B-cellen die hetzelfde antigeen herkennen.", punten: 1 },
+      { t: "Die B-cellen delen en worden plasmacellen, die de antistoffen maken (en B-geheugencellen).", punten: 1 },
+    ],
+    model: "Door het wondje is de huid (1e linie) niet meer gesloten. In het weefsel nemen macrofagen de bacterie op en breken haar af. De macrofaag presenteert antigenen van de bacterie aan een T-helpercel met een passende receptor; deze wordt geactiveerd en deelt. De T-helpercel activeert B-cellen die hetzelfde antigeen herkennen. Die B-cellen delen; een deel wordt plasmacel en maakt antistoffen, een deel wordt B-geheugencel." }));
+  extra.virus.push(Z({ vraag: "Beschrijf hoe een virus een lichaamscel binnendringt en zich daarin vermenigvuldigt.",
+    criteria: [
+      { t: "Het virus hecht met zijn eiwitten aan een passende receptor op het celmembraan, en het erfelijk materiaal komt de cel in.", punten: 1 },
+      { t: "De gastheercel kopieert het erfelijk materiaal van het virus en maakt met haar eigen ribosomen de viruseiwitten.", punten: 1 },
+      { t: "Nieuwe virusdeeltjes worden samengesteld en komen vrij (de cel barst open of de virussen snoeren af).", punten: 1 },
+    ],
+    model: "Het virus hecht met eiwitten aan een receptor op het celmembraan waar het precies op past. Het erfelijk materiaal komt de cel binnen. Met bouwstenen en enzymen van de gastheer wordt het virus-DNA of -RNA gekopieerd, en de ribosomen van de gastheercel maken viruseiwitten. Daarvan worden nieuwe virusdeeltjes samengesteld, die vrijkomen doordat de cel openbarst of doordat ze afsnoeren met een stukje celmembraan." }));
+  extra.bacterie.push(Z({ vraag: "Een arts schrijft vaak antibiotica voor, ook bij verkoudheid. Leg uit welk risico dat heeft voor de samenleving.",
+    criteria: [
+      { t: "Verkoudheid wordt door een virus veroorzaakt: het antibioticum helpt niet tegen de ziekte.", punten: 1 },
+      { t: "In bacteriepopulaties zijn (door mutatie) enkele resistente bacteriën; het antibioticum doodt de gevoelige, de resistente blijven over en vermenigvuldigen zich.", punten: 1 },
+      { t: "Daardoor komen er steeds meer resistente bacteriën, en werken antibiotica niet meer als ze echt nodig zijn.", punten: 1 },
+    ],
+    model: "Verkoudheid wordt veroorzaakt door een virus, dus het antibioticum helpt niet. Wel komt het antibioticum in aanraking met de bacteriën in en op het lichaam. Daartussen zitten door mutatie enkele resistente bacteriën. De gevoelige bacteriën worden gedood, de resistente blijven over en vermenigvuldigen zich. Zo verspreiden resistente bacteriën zich, en werken antibiotica niet meer bij een bacteriële infectie waarvoor ze wel nodig zijn." }));
+  extra.thermo.push(Z({ vraag: "Iemand gaat op een warme dag hardlopen. Beschrijf aan de hand van de regelkring hoe zijn lichaamstemperatuur rond 37 °C blijft.",
+    criteria: [
+      { t: "Sensoren (warmtezintuigen in de huid, temperatuurgevoelige cellen in de hypothalamus) registreren de stijging.", punten: 1 },
+      { t: "De hypothalamus (regelcentrum) vergelijkt de temperatuur met de normwaarde en stuurt de effectoren aan.", punten: 1 },
+      { t: "Effectoren: de huidvaten verwijden (meer warmteafgifte) en de zweetklieren maken zweet dat verdampt.", punten: 1 },
+      { t: "Daalt de temperatuur weer naar de normwaarde, dan nemen de correcties af: negatieve terugkoppeling.", punten: 1 },
+    ],
+    model: "Door het hardlopen en de warmte stijgt de temperatuur. Warmtezintuigen in de huid en temperatuurgevoelige cellen in de hypothalamus registreren dat. De hypothalamus vergelijkt de temperatuur met de normwaarde van 37 °C en stuurt via het zenuwstelsel de effectoren aan: de huidvaten verwijden, zodat meer warm bloed door de huid stroomt en er meer warmte wordt afgegeven, en de zweetklieren maken zweet dat bij verdampen warmte onttrekt. Komt de temperatuur weer bij de normwaarde, dan nemen deze correcties af: negatieve terugkoppeling." }));
   (set.uitleg || []).forEach((t) => { if (extra[t.id]) t.check = t.check.concat(extra[t.id]); });
 
   // ===================================================================
@@ -179,6 +211,33 @@
           { hint: "wat er zonder MHC-I gebeurt", t: "Zonder MHC-I wordt het antigeen niet gepresenteerd, dus de Tc-cel herkent de cel niet en doodt haar niet.", zoek: [["niet", "geen"], ["herken", "gedood", "dood", "opgeruimd", "aangevallen", "presen"]] },
         ],
         model: "Een cytotoxische T-cel herkent een geïnfecteerde cel aan het virusantigeen dat op MHC-I wordt gepresenteerd. Zonder MHC-I wordt er geen antigeen gepresenteerd: de Tc-cel herkent de cel niet en doodt haar niet. (Extra: NK-cellen doden juist cellen zonder MHC-I. Zo vangt de 2e linie dit op.)" }) },
+    { id: "z-thelper", niveaus: B(), titel: "Zonder T-helpercellen", denkwijze: "C23 · C21",
+      maak: () => ({ soort: "zelf", context: "Hiv infecteert en doodt T-helpercellen. Na een aantal jaren zijn er bijna geen T-helpercellen meer.",
+        vraag: "Leg uit waarom dan zowel de humorale als de cellulaire afweer slecht werkt, en wat het gevolg is.",
+        criteria: [
+          { t: "Humoraal: T-helpercellen activeren B-cellen; zonder T-helpercellen ontstaan er (vrijwel) geen plasmacellen en antistoffen.", punten: 1 },
+          { t: "Cellulair: T-helpercellen activeren cytotoxische T-cellen; zonder T-helpercellen worden geïnfecteerde cellen niet opgeruimd.", punten: 1 },
+          { t: "Gevolg: ziekteverwekkers (ook die normaal onschuldig zijn) kunnen infecties veroorzaken.", punten: 1 },
+        ],
+        model: "T-helpercellen zijn de schakel in de 3e linie. Ze activeren B-cellen, die daarna delen en plasmacellen worden die antistoffen maken; zonder T-helpercellen gebeurt dat nauwelijks, dus de humorale afweer werkt slecht. Ze activeren ook cytotoxische T-cellen; zonder T-helpercellen worden met virus geïnfecteerde cellen niet opgeruimd, dus ook de cellulaire afweer werkt slecht. Daardoor kunnen ziekteverwekkers die normaal makkelijk worden bestreden ernstige infecties veroorzaken." }) },
+    { id: "z-muis", niveaus: B(), titel: "Muis en olifant", denkwijze: "C22 · C24",
+      maak: () => ({ soort: "zelf", context: "Een muis eet per dag ongeveer de helft van haar eigen lichaamsgewicht. Een olifant eet per dag maar een paar procent van zijn lichaamsgewicht.",
+        vraag: "Leg met de verhouding tussen oppervlak en inhoud uit waarom een muis per gram lichaamsgewicht veel meer moet eten om op temperatuur te blijven.",
+        criteria: [
+          { t: "Een klein dier heeft een groot oppervlak in verhouding tot zijn inhoud.", punten: 1 },
+          { t: "Warmte wordt via het (huid)oppervlak afgegeven, dus een muis verliest per gram lichaam relatief veel warmte.", punten: 1 },
+          { t: "Om dat aan te vullen moet ze per gram meer warmte produceren, dus meer energie uit voedsel halen.", punten: 1 },
+        ],
+        model: "Hoe kleiner een dier, hoe groter het oppervlak in verhouding tot de inhoud. Warmte wordt via het lichaamsoppervlak aan de omgeving afgegeven, terwijl de warmte in het hele lichaam (de inhoud) wordt geproduceerd. Een muis verliest daardoor per gram lichaam veel meer warmte dan een olifant. Om op temperatuur te blijven moet ze per gram meer warmte produceren en dus naar verhouding meer voedsel eten." }) },
+    { id: "z-donor", niveaus: ["vwo"], titel: "Een passende donornier", denkwijze: "C21 · C25",
+      maak: () => ({ soort: "zelf", context: "Bij een niertransplantatie zoekt men een donor bij wie de MHC-eiwitten zo veel mogelijk lijken op die van de ontvanger. Toch krijgt de ontvanger daarna medicijnen die de afweer onderdrukken.",
+        vraag: "Leg uit waarom een donor met vergelijkbare MHC-eiwitten belangrijk is, en waarom er toch afweeronderdrukkende medicijnen nodig zijn.",
+        criteria: [
+          { t: "De cellen van de donornier hebben MHC-eiwitten op hun membraan; afwijkende MHC-eiwitten worden door de afweer als lichaamsvreemd herkend.", punten: 1 },
+          { t: "T-cellen (en antistoffen) vallen de cellen met vreemde MHC aan: afstoting. Hoe meer de MHC lijkt, hoe zwakker die reactie.", punten: 1 },
+          { t: "MHC is (behalve bij een eeneiige tweeling) nooit helemaal gelijk, dus de afweer moet worden onderdrukt.", punten: 1 },
+        ],
+        model: "Alle cellen met een kern dragen MHC-eiwitten op hun membraan. MHC-eiwitten van een ander worden door de afweer herkend als lichaamsvreemd: T-cellen en antistoffen vallen de cellen van de donornier aan, en het orgaan wordt afgestoten. Hoe meer de MHC-eiwitten van donor en ontvanger op elkaar lijken, hoe zwakker die reactie. Behalve bij een eeneiige tweeling zijn ze nooit helemaal gelijk, daarom wordt de afweer met medicijnen onderdrukt." }) },
   ];
 
   // ===================================================================

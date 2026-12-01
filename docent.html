@@ -156,9 +156,11 @@
     const blok = el("div");
     if (o.context) blok.append(el("div", { class: "ctx" }, o.context));
     if (o.grafiek) blok.append(el("div", { class: "meta" }, "(Bij deze vraag tekent de oefenomgeving een grafiek; bekijk die via de knop Bekijk hierboven.)"));
-    if (o.soort !== "invul" && o.soort !== "open") blok.append(el("div", {}, el("b", {}, "Vraag: "), o.vraag));
+    if (!["invul", "open", "zelf"].includes(o.soort)) blok.append(el("div", {}, el("b", {}, "Vraag: "), o.vraag));
     const rtD = (s) => String(s).split(/\*\*(.+?)\*\*/).map((x, i) => (i % 2 ? el("b", {}, x) : x));
     if (o.soort === "invul") { blok.append(el("div", {}, el("b", {}, "Vul in: "), ...String(o.tekst).split(/\[\[(.+?)\]\]/).map((s, i) => (i % 2 ? el("span", { class: "goed" }, `[${s.split("|").join(" / ")}]`) : s)))); if (o.uitleg) blok.append(el("div", { class: "meta" }, o.uitleg)); return blok; }
+    if (o.soort === "zelf") { blok.append(el("div", {}, el("b", {}, "Zelf nakijken: "), o.vraag), el("div", { class: "meta" }, "Beoordelingsmodel:"),
+      el("ul", {}, o.criteria.map((c) => el("li", {}, `${c.punten || 1} pt: `, el("span", { class: "goed" }, c.t)))), o.model ? el("div", {}, el("b", {}, "Voorbeeldantwoord: "), o.model) : ""); return blok; }
     if (o.soort === "open") { blok.append(el("div", {}, el("b", {}, "Leg uit: "), o.vraag), el("div", { class: "meta" }, "Rubriek (het programma zoekt naar deze woorden):"),
       el("ul", {}, o.punten.map((p) => el("li", {}, el("span", { class: "goed" }, p.t), el("span", { class: "meta" }, `  — herkend aan: ${p.zoek.map((g) => g.join(" / ")).join("  én  ")}`)))),
       el("div", {}, el("b", {}, "Modelantwoord: "), o.model)); return blok; }
