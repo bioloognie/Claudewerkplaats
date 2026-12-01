@@ -296,6 +296,25 @@
   @keyframes flits { 0%, 40% { background: #FFF1B8; box-shadow: 0 0 0 6px #FFF1B8; } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
   .terugschema { position: fixed; right: 16px; bottom: 16px; z-index: 20; font: inherit; font-weight: 700; background: var(--ink); color: #fff; border: 0; border-radius: 99px; padding: .6em 1em; box-shadow: 0 6px 16px rgba(0,0,0,.25); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s, transform .2s; }
   .terugschema.zichtbaar { opacity: 1; pointer-events: auto; transform: none; }
+  /* invullen en uitleggen */
+  .cv-soort { display: inline-block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; background: var(--acc); color: #fff; border-radius: 99px; padding: .15em .65em; vertical-align: middle; }
+  .invulzin { line-height: 2.4; font-size: 1.02rem; }
+  .gatvak { display: inline-flex; flex-direction: column; vertical-align: top; line-height: 1.2; margin: 0 2px; }
+  .gat { font: inherit; border: 0; border-bottom: 2px solid var(--acc); background: var(--acc-licht); border-radius: 6px 6px 0 0; padding: .15em .4em; min-width: 4em; color: var(--ink); font-weight: 700; }
+  .gat:focus { outline: 2px solid var(--acc2); }
+  .gat.goed { background: #E3F4E8; border-color: #2B8A3E; color: #1F5E36; }
+  .gat.fout { background: #FDECEA; border-color: #C92A2A; }
+  .gatantw { font-size: .8rem; color: #2B8A3E; font-weight: 700; padding-left: .4em; }
+  .openinvoer { width: 100%; box-sizing: border-box; font: inherit; border: 2px solid var(--lijn); border-radius: 12px; padding: 10px 12px; resize: vertical; background: #fff; }
+  .openinvoer:focus { outline: none; border-color: var(--acc); }
+  .openinvoer:disabled { background: #F6F8F8; color: var(--tekst); }
+  .rubriek { margin-top: 10px; background: var(--acc-licht); border-radius: 12px; padding: 10px 14px; }
+  .rubriek ul { list-style: none; padding: 0; margin: 6px 0; }
+  .rubriek li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 4px 0; }
+  .r-teken { width: 1.5em; height: 1.5em; flex: none; border-radius: 50%; display: inline-grid; place-items: center; font-weight: 800; font-size: .85rem; }
+  .r-ja .r-teken { background: #2B8A3E; color: #fff; } .r-nee .r-teken { background: #F2B632; color: var(--ink); }
+  .r-zelf { font-size: .85rem; color: var(--grijs); width: 100%; padding-left: 2.2em; cursor: pointer; }
+  .model { background: #fff; border-radius: 10px; padding: 8px 12px; margin-top: 6px; }
   /* systeemdiagram */
   .sysdiag { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ext { align-self: center; text-align: center; width: min(320px, 100%); }
@@ -357,6 +376,7 @@
 <script src="content/tryout1-structuur.js"></script>
 <script src="content/tryout1-regelkringen.js"></script>
 <script src="content/tryout1-uitleg.js"></script>
+<script src="content/tryout1-open.js"></script>
 
 <script>
 (() => {
@@ -395,7 +415,7 @@
   const set = sets.find((s) => s.id === params.get("thema")) || sets[0];
   let niveau = ["havo", "vwo"].includes(params.get("niveau")) ? params.get("niveau") : null;
   const niveauVast = !!niveau;
-  const vastOnderdeel = ["uitleg", "keten", "systeem", "grafiek", "reken", "structuur", "denkwijze"].includes(params.get("onderdeel")) ? params.get("onderdeel") : null;
+  const vastOnderdeel = ["uitleg", "leguit", "keten", "systeem", "grafiek", "reken", "structuur", "denkwijze"].includes(params.get("onderdeel")) ? params.get("onderdeel") : null;
   const naarStart = () => (vastOnderdeel === "uitleg" ? (params.get("deel") ? uitlegThema(params.get("deel")) : uitlegOverzicht()) : vastOnderdeel === "keten" ? start() : vastOnderdeel === "systeem" ? sysStart() : vastOnderdeel && GEN[vastOnderdeel] ? GEN[vastOnderdeel].start() : menu());
   const menuKnop = () => (vastOnderdeel ? null : h("button", { class: "knop tweede klein-knop", onclick: menu }, "← Menu"));
 
@@ -425,6 +445,7 @@
     reken: { icoon: "🧮", acc: "#C47F00", acc2: "#F2B632", licht: "#FCF3DD" },
     structuur: { icoon: "🔬", acc: "#2B8A3E", acc2: "#69C07A", licht: "#E7F5EA" },
     denkwijze: { icoon: "🧭", acc: "#C2255C", acc2: "#F06595", licht: "#FBE7EF" },
+    leguit: { icoon: "✍️", acc: "#5C940D", acc2: "#94D82D", licht: "#F1F9E4" },
     uitleg: { icoon: "📖", acc: "#0B7285", acc2: "#22B8CF", licht: "#E3F6F9" },
   };
   const TITEL_CODE = { "Ketenpuzzel": "keten", "Schema's: systemen en regelkringen": "systeem" };
@@ -884,6 +905,107 @@
   }
 
   // =====================================================================
+  // OPEN VRAGEN: invullen (gatentekst) en uitleggen (rubriek)
+  // =====================================================================
+  const normT = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    let v = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) { const w = [i]; for (let j = 1; j <= b.length; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = w; }
+    return v[b.length];
+  }
+  function invulOk(inv, alts) {
+    const x = normT(inv); if (!x) return false;
+    return alts.some((a) => { const y = normT(a); if (x === y) return true; const dd = lev(x, y); return (y.length >= 5 && dd <= 1) || (y.length >= 9 && dd <= 2); });
+  }
+  const delenInvul = (tekst) => tekst.split(/\[\[(.+?)\]\]/).map((s, i) => (i % 2 ? { alts: s.split("|") } : s));
+  function rubriekScore(tekst, punten) {
+    const t = " " + normT(tekst) + " ";
+    return punten.map((p) => p.zoek.every((groep) => groep.some((w) => t.includes(normT(w)))));
+  }
+  const woorden = (s) => normT(s).split(" ").filter(Boolean).length;
+
+  // Gatentekst. opKlaar({ goed, pogingen, gezien })
+  function maakInvul(q, opKlaar) {
+    const delen = delenInvul(q.tekst), gaten = delen.filter((x) => typeof x !== "string");
+    const st = { waarden: gaten.map(() => ""), uitslag: null, pogingen: 0, toon: false, klaar: false, melding: null };
+    const vak = h("div", { class: "invulvak" });
+    function check() {
+      if (st.waarden.some((w) => !w.trim())) { st.melding = { soort: "info", tekst: "Vul eerst alle vakjes in." }; return teken(); }
+      st.pogingen++;
+      st.uitslag = gaten.map((g, i) => invulOk(st.waarden[i], g.alts));
+      const n = st.uitslag.filter(Boolean).length;
+      if (n === gaten.length) { st.klaar = true; st.melding = { soort: "top", tekst: st.toon ? "Nu staat alles goed." : "Alles goed!" }; teken(); return opKlaar({ goed: !st.toon, pogingen: st.pogingen, gezien: st.toon }); }
+      if (st.pogingen === 1) st.melding = { soort: "let", tekst: `${n} van de ${gaten.length} goed. Verbeter de rode vakjes en controleer opnieuw.` };
+      else { st.toon = true; st.melding = { soort: "let", tekst: "Onder de rode vakjes staat nu het goede antwoord. Neem het over, dan kun je verder (zonder punten)." }; }
+      teken();
+    }
+    function teken() {
+      let gi = -1;
+      const zin = h("div", { class: "invulzin" }, delen.map((x) => {
+        if (typeof x === "string") return x;
+        const i = ++gi, ok = st.uitslag ? st.uitslag[i] : null;
+        const inp = h("input", { type: "text", class: "gat" + (ok === true ? " goed" : ok === false ? " fout" : ""), value: st.waarden[i], disabled: st.klaar || ok === true, autocomplete: "off", spellcheck: "false", "aria-label": `vakje ${i + 1}`,
+          size: Math.max(6, Math.min(22, x.alts[0].length + 2)),
+          oninput: (e) => { st.waarden[i] = e.target.value; }, onkeydown: (e) => { if (e.key === "Enter") check(); } });
+        return h("span", { class: "gatvak" }, inp, st.toon && ok === false ? h("span", { class: "gatantw" }, x.alts[0]) : "");
+      }));
+      vak.replaceChildren(zin,
+        st.klaar ? "" : h("div", { class: "rij", style: "margin-top:10px" }, h("button", { class: "knop", onclick: check }, "Controleer")),
+        st.melding ? h("div", { class: "melding " + st.melding.soort }, st.melding.tekst) : "",
+        st.klaar && q.uitleg ? h("div", { class: "melding info" }, q.uitleg) : "");
+    }
+    teken();
+    return vak;
+  }
+
+  // Uitleggen in eigen woorden. opKlaar({ goed, pogingen, zelf })
+  function maakOpen(q, opKlaar) {
+    const st = { tekst: "", pogingen: 0, auto: null, zelf: q.punten.map(() => false), onthuld: false, klaar: false, melding: null };
+    const vak = h("div", { class: "openvak" });
+    let ta = null;
+    function check() {
+      if (woorden(st.tekst) < 5) { st.melding = { soort: "info", tekst: "Schrijf je uitleg in minstens één volledige zin." }; return teken(); }
+      st.pogingen++;
+      st.auto = rubriekScore(st.tekst, q.punten);
+      const n = st.auto.filter(Boolean).length;
+      if (n === q.punten.length) { st.klaar = true; st.onthuld = true; st.melding = { soort: "top", tekst: st.pogingen === 1 ? "Sterk! Alle onderdelen zitten in je uitleg." : "Goed aangevuld! Alle onderdelen zitten er nu in." }; teken(); return opKlaar({ goed: true, pogingen: st.pogingen, zelf: true }); }
+      if (st.pogingen === 1) {
+        st.melding = { soort: "let", tekst: `Je uitleg bevat ${n} van de ${q.punten.length} onderdelen. Nog niet herkend:`, lijst: q.punten.filter((_, i) => !st.auto[i]).map((p) => p.hint || "een onderdeel") };
+      } else { st.onthuld = true; st.melding = null; }
+      teken();
+    }
+    function afronden() {
+      st.klaar = true;
+      const alles = q.punten.every((_, i) => st.auto[i] || st.zelf[i]);
+      teken(); opKlaar({ goed: false, pogingen: st.pogingen, zelf: alles });
+    }
+    function teken() {
+      if (!ta) ta = h("textarea", { class: "openinvoer", rows: 4, placeholder: "Schrijf je uitleg hier, in volledige zinnen…", "aria-label": "jouw uitleg",
+        oninput: (e) => { st.tekst = e.target.value; } });
+      ta.disabled = st.onthuld;
+      const delen = [ta];
+      if (!st.onthuld) delen.push(h("div", { class: "rij", style: "margin-top:8px" }, h("button", { class: "knop", onclick: check }, st.pogingen ? "Controleer opnieuw" : "Controleer"),
+        h("span", { class: "klein" }, "Tip: noem elke stap, gebruik vaktermen.")));
+      if (st.melding) delen.push(h("div", { class: "melding " + st.melding.soort }, st.melding.tekst, st.melding.lijst ? h("ul", {}, st.melding.lijst.map((x) => h("li", {}, x))) : ""));
+      if (st.onthuld) {
+        delen.push(h("div", { class: "rubriek" },
+          h("b", {}, "Wat er in een goed antwoord staat:"),
+          h("ul", {}, q.punten.map((p, i) => h("li", { class: st.auto[i] ? "r-ja" : "r-nee" },
+            h("span", { class: "r-teken" }, st.auto[i] ? "✓" : "?"), h("span", {}, p.t),
+            !st.auto[i] && !st.klaar ? h("label", { class: "r-zelf" }, h("input", { type: "checkbox", checked: st.zelf[i], onchange: (e) => { st.zelf[i] = e.target.checked; } }), " stond er in andere woorden wel in") : "",
+            !st.auto[i] && st.klaar && st.zelf[i] ? h("span", { class: "klein" }, " (zelf aangevinkt)") : ""))),
+          h("div", { class: "model" }, h("b", {}, "Modelantwoord: "), q.model),
+          !st.klaar ? h("div", { class: "rij", style: "margin-top:8px" }, h("button", { class: "knop", onclick: afronden }, "Klaar: vergelijk en ga verder"),
+            h("span", { class: "klein" }, "Wees eerlijk: alleen aanvinken wat er echt stond.")) : ""));
+      }
+      vak.replaceChildren(...delen);
+    }
+    teken();
+    return vak;
+  }
+
+  // =====================================================================
   // UITLEG: basiskennis met Binas-verwijzing en checkvragen
   // =====================================================================
   let uitSleutel = "", uitVg = null;
@@ -996,30 +1118,35 @@
     scrollTo(0, 0);
   }
   function checkEl(t) {
-    const vragen = checkVragen(t).map((q) => {
-      const volgorde = schud(q.opties.map((_, i) => i));
-      return { q, volgorde, gekozen: null };
-    });
+    const vragen = checkVragen(t).map((q) => ({ q, soort: q.soort || "mc", volgorde: schud(q.opties ? q.opties.map((_, i) => i) : []), gekozen: null, klaar: false, goed: false, comp: null }));
     const vak = h("section", { class: "kaart checkvak" });
-    const teken = () => {
-      const klaar = vragen.every((v) => v.gekozen !== null);
-      const score = vragen.filter((v) => v.gekozen === v.q.goed).length;
-      vak.replaceChildren(
-        h("h2", {}, "✅ Check jezelf"),
-        h("p", { class: "klein" }, "Kies steeds het beste antwoord. Je ziet meteen of het klopt en waarom."),
-        ...vragen.map((v, n) => h("div", { class: "checkvraag" },
-          h("div", { class: "cv-vraag" }, `${n + 1}. `, rt(v.q.vraag)),
-          h("div", { class: "cv-opties" }, v.volgorde.map((i) => {
-            const isGoed = i === v.q.goed, gekozen = v.gekozen === i;
-            const klasse = "optie" + (v.gekozen === null ? "" : isGoed ? " goed" : gekozen ? " fout" : " grijs");
-            return h("button", { class: klasse, disabled: v.gekozen !== null, onclick: () => { v.gekozen = i; teken(); } }, v.q.opties[i]);
-          })),
-          v.gekozen === null ? "" : h("div", { class: "melding " + (v.gekozen === v.q.goed ? "top" : "let") },
-            v.gekozen === v.q.goed ? "Goed! " : "Niet goed. ",
-            v.gekozen === v.q.goed ? "" : (v.q.waarom[v.gekozen] || ""), v.gekozen === v.q.goed ? "" : ` Het goede antwoord: ${v.q.opties[v.q.goed]}`))),
-        klaar ? eindCheck(t, score, vragen.length) : "");
-    };
-    teken();
+    const kop = [h("h2", {}, "✅ Check jezelf"), h("p", { class: "klein" }, "Kiezen, invullen en uitleggen. Je ziet meteen of het klopt en waarom.")];
+    const eindvak = h("div");
+    const kaarten = vragen.map((v, n) => {
+      const kaart = h("div", { class: "checkvraag" });
+      const label = { mc: "", invul: "Vul in", open: "Leg uit" }[v.soort];
+      const tekenMc = () => kaart.replaceChildren(
+        h("div", { class: "cv-vraag" }, `${n + 1}. `, rt(v.q.vraag)),
+        h("div", { class: "cv-opties" }, v.volgorde.map((i) => {
+          const isGoed = i === v.q.goed, gekozen = v.gekozen === i;
+          const klasse = "optie" + (v.gekozen === null ? "" : isGoed ? " goed" : gekozen ? " fout" : " grijs");
+          return h("button", { class: klasse, disabled: v.gekozen !== null, onclick: () => { v.gekozen = i; v.klaar = true; v.goed = i === v.q.goed; tekenMc(); klaarCheck(); } }, v.q.opties[i]);
+        })),
+        v.gekozen === null ? "" : h("div", { class: "melding " + (v.goed ? "top" : "let") },
+          v.goed ? "Goed! " : "Niet goed. ", v.goed ? "" : (v.q.waarom[v.gekozen] || ""), v.goed ? "" : ` Het goede antwoord: ${v.q.opties[v.q.goed]}`));
+      if (v.soort === "mc") tekenMc();
+      else {
+        const opKlaar = (res) => { v.klaar = true; v.goed = res.goed; klaarCheck(); };
+        v.comp = v.soort === "invul" ? maakInvul(v.q, opKlaar) : maakOpen(v.q, opKlaar);
+        kaart.append(h("div", { class: "cv-vraag" }, `${n + 1}. `, h("span", { class: "cv-soort" }, label), " ", rt(v.q.vraag)), v.comp);
+      }
+      return kaart;
+    });
+    function klaarCheck() {
+      if (!vragen.every((v) => v.klaar)) return;
+      eindvak.replaceChildren(eindCheck(t, vragen.filter((v) => v.goed).length, vragen.length));
+    }
+    vak.append(...kop, ...kaarten, eindvak);
     return vak;
   }
   function eindCheck(t, score, n) {
@@ -1414,7 +1541,8 @@
     function item() {
       const g = r.lijst[r.i];
       const opg = g.maak(toeval);
-      v = { g, opg, volgorde: opg.soort === "mc" ? (opg.vasteVolgorde ? opg.opties.map((_, i) => i) : schud(opg.opties.map((_, i) => i))) : null, pogingen: 0, gekozen: [], invoer: "", opgelost: false, uitStap: 0, uitleg: false, gezien: false, melding: null };
+      if (!opg.uitleg) opg.uitleg = [];
+      v = { comp: null, g, opg, volgorde: opg.soort === "mc" ? (opg.vasteVolgorde ? opg.opties.map((_, i) => i) : schud(opg.opties.map((_, i) => i))) : null, pogingen: 0, gekozen: [], invoer: "", opgelost: false, uitStap: 0, uitleg: false, gezien: false, melding: null };
       teken();
     }
     function controleerGetal() {
@@ -1452,6 +1580,19 @@
       v.melding = { soort: "top", tekst: `Goed! +${pt} ${pt === 1 ? "punt" : "punten"}.` + (verandering ? " Deze oefening is nu beheerst." : pt === 2 && !s.beheerst ? ` Nog ${NODIG - s.opRij} keer in één keer goed voor ‘beheerst’.` : "") };
       bewaarO(); teken();
     }
+    function nul(tekst) {
+      const s = vg.g[v.g.id];
+      s.opRij = 0; s.gemist++; s.laatst = r.nr;
+      r.uitslag.push({ titel: v.g.titel, pt: 0, verandering: "" });
+      v.opgelost = true; v.melding = { soort: "let", tekst: tekst || "0 punten: deze oefening komt later terug." };
+      bewaarO(); teken();
+    }
+    function compKlaar(res) {
+      if (v.opg.soort === "invul") { if (res.goed) { v.pogingen = res.pogingen; goed(); } else nul(); }
+      else if (res.goed) { v.pogingen = res.pogingen; goed(); }
+      else if (res.zelf) { v.pogingen = 2; goed(); }
+      else nul("Vergelijk je uitleg nog eens met het modelantwoord. Deze oefening komt later terug.");
+    }
     function opgeven() {
       const s = vg.g[v.g.id];
       s.opRij = 0; s.gemist++; s.laatst = r.nr;
@@ -1469,13 +1610,16 @@
           const klasse = "optie" + (gek ? (i === opg.goed ? " goed" : " fout") : v.opgelost && i === opg.goed ? " goed" : "");
           return h("button", { class: klasse, disabled: v.opgelost || gek, onclick: () => kies(i) }, opg.opties[i]);
         })));
+      } else if (opg.soort === "invul" || opg.soort === "open") {
+        v.comp = v.comp || (opg.soort === "invul" ? maakInvul(opg, compKlaar) : maakOpen(opg, compKlaar));
+        blok.push(v.comp);
       } else {
         const inp = h("input", { class: "getalinvoer", type: "text", inputmode: "decimal", value: v.invoer, disabled: v.opgelost, "aria-label": "antwoord",
           oninput: (e) => { v.invoer = e.target.value; }, onkeydown: (e) => { if (e.key === "Enter") controleerGetal(); } });
         blok.push(h("div", { class: "rij" }, inp, h("span", {}, opg.eenheid || ""), v.opgelost ? null : h("button", { class: "knop", onclick: controleerGetal }, "Controleer")));
       }
       if (v.melding) blok.push(h("div", { class: "melding " + v.melding.soort }, v.melding.tekst));
-      if (v.uitleg) {
+      if (v.uitleg && opg.uitleg.length) {
         const n = opg.uitleg.length;
         blok.push(h("div", { class: "melding info uitwerking" },
           h("b", {}, "Uitwerking"),
@@ -1485,7 +1629,7 @@
       }
       const laatste = r.i === r.lijst.length - 1;
       if (v.opgelost) blok.push(h("div", { class: "rij", style: "margin-top:10px" }, h("button", { class: "knop", onclick: volgende }, laatste ? "Bekijk je ronde" : "Volgende")));
-      else if (v.uitleg && v.uitStap >= opg.uitleg.length) blok.push(h("div", { class: "rij", style: "margin-top:10px" }, h("button", { class: "knop tweede", onclick: opgeven }, laatste ? "Bekijk je ronde" : "Verder zonder punten")));
+      else if (v.uitleg && opg.uitleg.length && v.uitStap >= opg.uitleg.length) blok.push(h("div", { class: "rij", style: "margin-top:10px" }, h("button", { class: "knop tweede", onclick: opgeven }, laatste ? "Bekijk je ronde" : "Verder zonder punten")));
       const graf = opg.grafiek ? h("div", { class: "grafiekvak" }, grafiekSvg(opg.grafiek),
         opg.grafiek.series.some((x) => x.naam) ? h("div", { class: "legenda" }, opg.grafiek.series.filter((x) => x.naam).map((x) =>
           h("span", {}, h("span", { class: "legstip", style: `background:${x.kleur === "koraal" ? "#E4572E" : "#0F7C74"}` }), x.alleenPunten ? `${x.naam} (punten)` : `${x.naam} (lijn)`))) : null) : null;
@@ -1499,9 +1643,10 @@
           h("h2", { style: "margin-top:8px" }, opg.titel || g.titel),
           opg.context ? h("div", { class: "context" }, opg.context) : null,
           graf, tabel,
-          h("h3", { style: "margin-top:12px" }, opg.vraag),
+          h("h3", { style: "margin-top:12px" }, opg.soort === "invul" ? h("span", { class: "cv-soort" }, "Vul in") : opg.soort === "open" ? h("span", { class: "cv-soort" }, "Leg uit") : "", " ", opg.vraag),
           blok));
       const inp = $app.querySelector(".getalinvoer"); if (inp && !v.opgelost) inp.focus({ preventScroll: true });
+      if (v.melding && v.melding.soort === "top" && v.comp) { const m = $app.querySelector(".kaart > .melding.top:last-of-type"); if (m) m.scrollIntoView({ block: "nearest" }); }
     }
 
     function einde() {
@@ -1535,6 +1680,9 @@
   maakOnderdeel({ code: "structuur", veld: "structuur", titel: "Structuur, functie en verklaringen", label: "C25 · E41", eenheid: "oefeningen", item: "vragen", itemEnkel: "Vraag",
     menuTekst: "Waarom past deze bouw bij deze functie? En wat voor verklaring of conclusie is dit?",
     uitleg: ["Je krijgt een structuur, een onderzoeksresultaat of een uitspraak. Kies het beste antwoord.", "Na een fout antwoord zie je meteen waarom het niet klopt."] });
+  maakOnderdeel({ code: "leguit", veld: "leguit", titel: "Leg het uit", label: "C21 · C23 · C26 · C27 · E41", eenheid: "vragen", item: "vragen", itemEnkel: "Vraag",
+    menuTekst: "Schrijf zelf de uitleg: oorzaak en gevolg, systemen, regelkringen en evolutie. Geen gokwerk.",
+    uitleg: ["Je schrijft je eigen uitleg. Het programma zoekt naar de belangrijke onderdelen en vaktermen.", "Mis je iets, dan krijg je één kans om aan te vullen. Daarna zie je een modelantwoord en vergelijk je zelf."] });
   maakOnderdeel({ code: "denkwijze", veld: "denkwijzen", titel: "Welke denkwijze?", label: "C20 t/m C27", eenheid: "oefeningen", item: "vragen", itemEnkel: "Vraag",
     menuTekst: "Herken in een toetsvraag welke denkwijze er gevraagd wordt. Handig voordat je gaat antwoorden.",
     uitleg: ["Je ziet een vraag zoals in de toets. Welke denkwijze heb je nodig om hem te beantwoorden?", "Let op de werkwoorden en signaalwoorden: ‘waardoor’, ‘per’, ‘regelkring’, ‘in de loop van generaties’…"] });

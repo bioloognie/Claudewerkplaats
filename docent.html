@@ -67,6 +67,7 @@
 <script src="oefenen/content/tryout1-rekenen.js"></script>
 <script src="oefenen/content/tryout1-structuur.js"></script>
 <script src="oefenen/content/tryout1-uitleg.js"></script>
+<script src="oefenen/content/tryout1-open.js"></script>
 <script>
 (() => {
   // Thema's en onderdelen. Nieuw thema (try-out 2): voeg hier een regel toe.
@@ -85,6 +86,7 @@
     { id: "grafiek", naam: "Grafieken en patronen", label: "C20 · E38 · E39 · C22", uitleg: "Patronen herkennen, aflezen (ook log-as), verdubbelingstijd, doorrekenen. Steeds andere getallen." },
     { id: "reken", naam: "Rekenen", label: "C22 · E40 · C24", uitleg: "Verdubbelen, verhoudingen, eenheden, halfwaardetijd, energie. Steeds andere getallen." },
     { id: "structuur", naam: "Structuur, functie en verklaringen", label: "C25 · E41", uitleg: "Bouw en functie (vwo ook molecuul), passende conclusie, aannemelijke verklaring, soort verklaring (vwo)." },
+    { id: "leguit", naam: "Leg het uit", label: "C21 · C23 · C26 · C27 · E41", uitleg: "Open vragen: leerlingen schrijven zelf de uitleg; het programma controleert op de belangrijke onderdelen." },
     { id: "denkwijze", naam: "Welke denkwijze?", label: "C20 t/m C27", uitleg: "Herkennen welke denkwijze een toetsvraag vraagt." },
   ];
   const basis = new URL("oefenen/", location.href).href;
@@ -154,7 +156,12 @@
     const blok = el("div");
     if (o.context) blok.append(el("div", { class: "ctx" }, o.context));
     if (o.grafiek) blok.append(el("div", { class: "meta" }, "(Bij deze vraag tekent de oefenomgeving een grafiek; bekijk die via de knop Bekijk hierboven.)"));
-    blok.append(el("div", {}, el("b", {}, "Vraag: "), o.vraag));
+    if (o.soort !== "invul" && o.soort !== "open") blok.append(el("div", {}, el("b", {}, "Vraag: "), o.vraag));
+    const rtD = (s) => String(s).split(/\*\*(.+?)\*\*/).map((x, i) => (i % 2 ? el("b", {}, x) : x));
+    if (o.soort === "invul") { blok.append(el("div", {}, el("b", {}, "Vul in: "), ...String(o.tekst).split(/\[\[(.+?)\]\]/).map((s, i) => (i % 2 ? el("span", { class: "goed" }, `[${s.split("|").join(" / ")}]`) : s)))); if (o.uitleg) blok.append(el("div", { class: "meta" }, o.uitleg)); return blok; }
+    if (o.soort === "open") { blok.append(el("div", {}, el("b", {}, "Leg uit: "), o.vraag), el("div", { class: "meta" }, "Rubriek (het programma zoekt naar deze woorden):"),
+      el("ul", {}, o.punten.map((p) => el("li", {}, el("span", { class: "goed" }, p.t), el("span", { class: "meta" }, `  — herkend aan: ${p.zoek.map((g) => g.join(" / ")).join("  én  ")}`)))),
+      el("div", {}, el("b", {}, "Modelantwoord: "), o.model)); return blok; }
     if (o.soort === "mc") blok.append(el("ul", {}, o.opties.map((t, i) => el("li", { class: i === o.goed ? "goed" : "" }, t, i === o.goed ? "  ✓" : "", o.waarom && o.waarom[i] ? el("span", { class: "fout" }, `  — ${o.waarom[i]}`) : null))));
     else blok.append(el("div", { class: "goed" }, `Antwoord: ${getal(o.antwoord)} ${o.eenheid || ""}`, o.marge ? el("span", { class: "meta" }, `  (goed gerekend bij ± ${getal(o.marge)})`) : null));
     blok.append(el("div", { class: "meta" }, "Uitwerking voor leerlingen:"), el("ol", { class: "uitw" }, (o.uitleg || []).map((t) => el("li", {}, t))));
@@ -211,7 +218,7 @@
         b.schema ? el("ul", {}, b.schema.kolommen.map((k) => el("li", {}, `${k.titel} (${k.sub}, ${k.waar}, ${k.tijd}): `, (k.items || []).concat(...(k.groepen || []).map((g) => g.items)).map((i) => i.t).join(" · ")))) : null,
         b.tabel ? el("table", {}, el("tr", {}, b.tabel.kolommen.map((k) => el("th", {}, k))), b.tabel.rijen.map((r) => el("tr", {}, r.map((c) => el("td", {}, rt(c)))))) : null)),
       el("div", { style: "margin-top:10px" }, el("b", {}, "Checkvragen")),
-      t.check.filter((q) => !q.niveaus || q.niveaus.includes(niv)).map((q) => el("div", { style: "margin-top:6px" }, q.vraag,
+      t.check.filter((q) => !q.niveaus || q.niveaus.includes(niv)).map((q) => q.soort ? el("div", { style: "margin-top:6px" }, opgaveEl(q)) : el("div", { style: "margin-top:6px" }, q.vraag,
         el("ul", {}, q.opties.map((o, i) => el("li", { class: i === q.goed ? "goed" : "" }, o, i === q.goed ? "  ✓" : el("span", { class: "fout" }, `  — ${q.waarom[i]}`)))))));
     lijst.replaceChildren(
       groep("Uitleg: de basis", (SET.uitleg || []).map(uitItem)),
@@ -220,6 +227,7 @@
       groep("Grafieken en patronen", (SET.grafieken || []).filter((g) => g.niveaus.includes(niv)).map(generatorItem)),
       groep("Rekenen", (SET.rekenen || []).filter((g) => g.niveaus.includes(niv)).map(generatorItem)),
       groep("Structuur, functie en verklaringen", (SET.structuur || []).filter((g) => g.niveaus.includes(niv)).map(generatorItem)),
+      groep("Leg het uit", (SET.leguit || []).filter((g) => g.niveaus.includes(niv)).map(generatorItem)),
       groep("Welke denkwijze?", (SET.denkwijzen || []).filter((g) => g.niveaus.includes(niv)).map(generatorItem)));
   }
   document.querySelectorAll('input[name="niv"]').forEach((r) => r.addEventListener("change", inhoud));
