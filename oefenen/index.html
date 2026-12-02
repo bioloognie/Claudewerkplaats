@@ -388,6 +388,17 @@
   .getalinvoer { font: inherit; font-size: 1.1rem; padding: 8px 10px; width: 180px; border-radius: 8px; border: 2px solid var(--lijn); }
   .getalinvoer:focus { outline: none; border-color: var(--teal); }
 </style>
+<!-- Bezoekersteller (GoatCounter): geen cookies, geen persoonsgegevens. Ook tellen in een iframe (Learnbeat). -->
+<script>
+  window.goatcounter = {
+    allow_frame: true,
+    path: function () {
+      var q = new URLSearchParams(location.search);
+      return "/oefenen/" + (q.get("niveau") || "kies-niveau") + (q.get("onderdeel") ? "/" + q.get("onderdeel") + (q.get("deel") ? "-" + q.get("deel") : "") : "");
+    },
+  };
+</script>
+<script data-goatcounter="https://klaashw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -444,6 +455,10 @@
   const menuKnop = () => (vastOnderdeel ? null : h("button", { class: "knop tweede klein-knop", onclick: menu }, "← Menu"));
 
   let ketens = [], sleutel = "", voortgang = null;
+  // Telling van gebeurtenissen (geen persoonsgegevens): bijv. "ronde-keten-havo"
+  function tel(naam) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: naam, title: naam, event: true }); } catch (e) { /* teller niet beschikbaar */ }
+  }
   function laadNiveau(n) {
     niveau = n;
     ketens = set.ketens.filter((k) => k.niveau === niveau);
@@ -572,7 +587,7 @@
     const score = (k) => { const v = voortgang.k[k.id]; return v.gemist * 2 + (nr - 1 - v.laatst) * 0.5 + Math.random() * 2; };
     let keuze = open.sort((a, b) => score(b) - score(a)).slice(0, RONDE);
     if (keuze.length < RONDE) keuze = keuze.concat(schud(klaar).slice(0, RONDE - keuze.length));
-    ronde = { nr, lijst: schud(keuze), i: 0, punten: 0, uitslag: [], reeks: 0 };
+    ronde = { nr, lijst: schud(keuze), i: 0, punten: 0, uitslag: [], reeks: 0 }; tel(`start-keten-${niveau}`);
     bewaar();
     puzzel();
   }
@@ -814,6 +829,7 @@
   }
   const totBewaar = () => opslag.schrijf(totSleutel, tot);
   function registreerRonde(code, pt) {
+    tel(`ronde-${code}-${niveau}`);
     tot.punten += pt; tot.rondes++; tot.laatste = code;
     const d = vandaag(); if (!tot.dagen.includes(d)) tot.dagen = tot.dagen.concat(d).slice(-90);
     totBewaar();
@@ -1181,7 +1197,7 @@
   function uitlegThema(id) {
     const t = THEMAS_U().find((x) => x.id === id) || THEMAS_U()[0];
     if (!t) return menu();
-    uitVg.t[t.id].gelezen = true; uitBewaar();
+    uitVg.t[t.id].gelezen = true; uitBewaar(); tel(`uitleg-${t.id}-${niveau}`);
     const vastDeel = vastOnderdeel === "uitleg" && params.get("deel");
     const nav = vastDeel ? "" : h("div", { class: "rij uitnav" },
       vastOnderdeel ? h("button", { class: "knop tweede klein-knop", onclick: uitlegOverzicht }, "← Overzicht") : menuKnop(),
@@ -1235,6 +1251,7 @@
       if (winst) totPunten(winst);
     }
     const code = `${niveau === "havo" ? "H" : "V"} · uitleg ${t.titel.toLowerCase()} · check ${score}/${n}`;
+    tel(`check-${t.id}-${niveau}`);
     if (score === n) setTimeout(() => feest(80), 100);
     const volgende = THEMAS_U()[(THEMAS_U().indexOf(t) + 1) % THEMAS_U().length];
     return h("div", { class: "checkeind" },
@@ -1306,7 +1323,7 @@
     const score = (d) => { const v = sysVg.d[d.id]; return v.gemist * 2 + (nr - 1 - v.laatst) * 0.5 + Math.random() * 2; };
     let keuze = open.sort((a, b) => score(b) - score(a)).slice(0, SYS_RONDE);
     if (keuze.length < SYS_RONDE) keuze = keuze.concat(schud(klaar).slice(0, SYS_RONDE - keuze.length));
-    sr = { nr, lijst: schud(keuze), i: 0, punten: 0, max: 0, uitslag: [] };
+    sr = { nr, lijst: schud(keuze), i: 0, punten: 0, max: 0, uitslag: [] }; tel(`start-systeem-${niveau}`);
     sysBewaar(); sysPuzzel();
   }
 
@@ -1612,7 +1629,7 @@
       const score = (g) => { const s = vg.g[g.id]; return s.gemist * 2 + (nr - 1 - s.laatst) * 0.5 + Math.random() * 2; };
       let keuze = open.sort((a, b) => score(b) - score(a)).slice(0, RONDE);
       if (keuze.length < RONDE) keuze = keuze.concat(schud(klaar).slice(0, RONDE - keuze.length));
-      r = { nr, lijst: schud(keuze), i: 0, punten: 0, uitslag: [] };
+      r = { nr, lijst: schud(keuze), i: 0, punten: 0, uitslag: [] }; tel(`start-${cfg.code}-${niveau}`);
       bewaarO(); item();
     };
     function item() {
