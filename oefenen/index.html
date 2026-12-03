@@ -339,6 +339,20 @@
   .uittoc button:hover { background: var(--acc-licht); }
   .uittoc button.actief { border-left-color: var(--acc); background: var(--acc-licht); font-weight: 700; color: var(--ink); }
   .uittoc .toc-check { margin-top: 6px; font-weight: 700; }
+  .nivwissel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #FFF6DB; border-radius: 10px; padding: 6px 10px; margin: 6px 0; font-size: .9rem; }
+  .nw-pijl { font-weight: 800; color: var(--acc); }
+  .jojoknop { font: inherit; font-weight: 700; color: var(--acc); background: var(--acc-licht); border: 2px dashed var(--acc); border-radius: 12px; padding: .5em .9em; margin: 6px 0 10px; cursor: pointer; }
+  .jojoknop:hover { background: #fff; }
+  .jojo { background: var(--acc-licht); border-radius: 14px; padding: 10px 14px; margin: 6px 0 12px; }
+  .jj-kop { font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .jojo ol { list-style: none; margin: 0 0 8px; padding: 0; }
+  .jj-stap { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed rgba(0,0,0,.12); }
+  .jj-stap.jj-nieuw { animation: pop .3s ease; }
+  .jj-stap:first-child { border-top: 0; }
+  .jj-niv { display: flex; flex-direction: column; gap: 2px; }
+  .jj-label { align-self: flex-start; background: var(--acc); color: #fff; font-weight: 800; font-size: .78rem; border-radius: 99px; padding: .15em .7em; }
+  .jj-richting { font-size: .78rem; color: var(--grijs); font-weight: 700; }
+  @media (max-width: 560px) { .jj-stap { grid-template-columns: 1fr; } }
   /* systeemdiagram */
   .sysdiag { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ext { align-self: center; text-align: center; width: min(320px, 100%); }
@@ -1337,7 +1351,7 @@
     }
     const keuze = { niv: "" };
     for (const s of soorten(d)) keuze[s] = d.vakken[s].map(() => "");
-    const vragen = vragenVoor(d).map((vr) => ({ ...vr, opties: schud(vr.opties), gekozen: [], goedEerst: null }));
+    const vragen = vragenVoor(d).map((vr) => ({ ...vr, opties: schud(vr.opties), gekozen: [], goedEerst: null, stappen: 0, open: false }));
     q = { d, v, stap, opts, keuze, pogingen: 0, hints: 0, markeer: false, uitwerking: false, fase: "diagram", melding: null, diagramPt: 0, vragen, vi: 0 };
     sysTeken();
   }
@@ -1434,6 +1448,27 @@
     sysTeken();
   }
 
+  // Jojo'en: denkstappen tussen organisatieniveaus, één voor één open te klappen
+  const JJ_NIV = ["molecuul", "organel", "cel", "weefsel", "orgaan", "orgaanstelsel", "organisme", "populatie", "ecosysteem"];
+  function jojoEl(vr, beantwoord) {
+    const toon = vr.stappen;
+    if (!vr.open && !beantwoord) return h("button", { class: "jojoknop", onclick: () => { vr.open = true; vr.stappen = 1; sysTeken(); } },
+      "🪀 Kom je er niet uit? Jojo'en tussen de niveaus", h("span", { class: "klein" }, " (stap voor stap)"));
+    if (!vr.open && beantwoord) return h("button", { class: "jojoknop", onclick: () => { vr.open = true; vr.stappen = vr.jojo.length; sysTeken(); } }, "🪀 Bekijk de denkstappen tussen de niveaus");
+    const rijen = vr.jojo.slice(0, toon).map((s, i) => {
+      const vorige = i ? JJ_NIV.indexOf(vr.jojo[i - 1].niv) : -1, nu = JJ_NIV.indexOf(s.niv);
+      const richting = i === 0 ? "start" : nu > vorige ? "↑ uitzoomen" : nu < vorige ? "↓ inzoomen" : "zelfde niveau";
+      return h("li", { class: "jj-stap" + (i === toon - 1 && vr.stappen < vr.jojo.length + 1 && !beantwoord ? " jj-nieuw" : "") },
+        h("div", { class: "jj-niv" }, h("span", { class: "jj-label" }, s.niv), h("span", { class: "jj-richting" }, richting)),
+        h("div", { class: "jj-tekst" }, s.t));
+    });
+    return h("div", { class: "jojo" },
+      h("div", { class: "jj-kop" }, "🪀 Jojo'en: van het systeem naar de vraag"),
+      h("ol", {}, rijen),
+      toon < vr.jojo.length ? h("button", { class: "knop tweede klein-knop", onclick: () => { vr.stappen++; sysTeken(); } }, `Volgende stap (${toon} van ${vr.jojo.length})`)
+        : h("div", { class: "klein" }, beantwoord ? "Zo ga je van het systeem naar het gevraagde niveau." : "Kies nu het antwoord dat bij de laatste stap past."));
+  }
+
   function vraagEl() {
     const vr = q.vragen[q.vi];
     if (!vr) return null;
@@ -1441,12 +1476,16 @@
     const laatste = q.vi === q.vragen.length - 1;
     return h("div", { class: "kaart vraagkaart" },
       h("div", { class: "klein" }, `Vraag ${q.vi + 1} van ${q.vragen.length}`),
+      vr.doel && q.d.niv && q.d.niv[0] !== vr.doel ? h("div", { class: "nivwissel" },
+        h("span", {}, "systeem: ", h("b", {}, q.d.niv[0])), h("span", { class: "nw-pijl" }, "→"), h("span", {}, "vraag: ", h("b", {}, vr.doel)),
+        h("span", { class: "klein" }, " Je moet dus van niveau wisselen.")) : "",
       h("h3", {}, vr.vraag),
+      vr.jojo ? jojoEl(vr, beantwoord) : "",
       h("div", { class: "opties" }, vr.opties.map((o, i) => {
         const gekozen = vr.gekozen.includes(i);
         return h("div", {},
           h("button", { class: "optie" + (gekozen ? (o.goed ? " goed" : " fout") : ""), disabled: beantwoord || gekozen,
-            onclick: () => { vr.gekozen.push(i); if (vr.goedEerst === null) vr.goedEerst = !!o.goed; if (o.goed && vr.goedEerst) sr.punten += 1; sysTeken(); } }, o.t),
+            onclick: () => { vr.gekozen.push(i); if (vr.goedEerst === null) { vr.goedEerst = !!o.goed; vr.stappenBijAntwoord = vr.open; } if (o.goed && vr.goedEerst) sr.punten += 1; sysTeken(); } }, o.t),
           gekozen ? h("div", { class: "optie-uitleg" + (o.goed ? " goed" : "") }, (o.goed ? "Goed. " : "Niet goed. ") + o.waarom) : null);
       })),
       beantwoord ? h("div", { class: "rij", style: "margin-top:10px" },
@@ -1455,7 +1494,7 @@
 
   function sysAfronden() {
     const { d, v } = q;
-    const vragenGoed = q.vragen.every((vr) => vr.goedEerst);
+    const vragenGoed = q.vragen.every((vr) => vr.goedEerst && !(vr.open && vr.gekozen.length && vr.stappenBijAntwoord));
     const pt = q.diagramPt + q.vragen.filter((vr) => vr.goedEerst).length;
     let verandering = "";
     if (!v.beheerst) {

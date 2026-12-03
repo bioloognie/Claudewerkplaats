@@ -17,7 +17,11 @@ window.OEFENSETS = window.OEFENSETS || [];
           { t: "de sensorische zenuwen", waarom: "Sensorische zenuwen geleiden impulsen van zintuigen naar het centrale zenuwstelsel, niet naar effectoren." },
           { t: "de lymfevaten", waarom: "Lymfevaten vervoeren lymfe; het zijn geen zenuwen." },
         ] },
-        { niveau: "vwo", vraag: "Een medicijn blokkeert de orthosympathische signalen naar de huidvaten. Voorspel wat er bij kou gebeurt.", opties: [
+        { niveau: "vwo", vraag: "Een medicijn blokkeert de orthosympathische signalen naar de huidvaten. Voorspel wat er bij kou gebeurt.", doel: "organisme", jojo: [
+          { niv: "cel", t: "Zoom in: de orthosympathische impulsen gaan naar gladde spiercellen in de wand van de huidvaten. Wat doen die cellen normaal bij kou?" },
+          { niv: "orgaan", t: "Zonder die signalen: hoe wijd blijven de huidvaten, en hoeveel warm bloed stroomt er door de huid?" },
+          { niv: "organisme", t: "Zoom uit: wat betekent meer warm bloed in de huid voor de warmteafgifte en de lichaamstemperatuur in de kou?" },
+        ], opties: [
           { t: "De huidvaten vernauwen minder, dus er gaat meer warmte verloren; de lichaamstemperatuur kan dalen.", goed: true, waarom: "Eén effector valt (deels) weg; de warmteafgifte blijft hoog." },
           { t: "Er gebeurt niets: de hypothalamus vernauwt de vaten dan zelf.", waarom: "De hypothalamus werkt via zenuwen; zonder signaal geen vaatvernauwing." },
           { t: "De huidvaten vernauwen juist sterker.", waarom: "Zonder orthosympathisch signaal vernauwen ze juist minder." },

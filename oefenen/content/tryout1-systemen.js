@@ -13,13 +13,21 @@ window.OEFENSETS = window.OEFENSETS || [];
       vakken: { deel: ["DNA", "ribosomen", "enzymen"], input: ["voedingsstoffen"], output: ["afvalstoffen (o.a. CO₂)", "dochtercellen"], extern: ["antibioticum"] },
       afleiders: { deel: ["celkern", "mitochondriën", "Golgi-systeem"], input: ["antistoffen", "zonlicht"], output: ["glucose", "geheugencellen"], extern: ["temperatuurzintuig", "plasmacel"] },
       vragen: [
-        { niveau: "havo", vraag: "Het antibioticum bindt aan de ribosomen. Wat is het gevolg op het niveau van de cel?", opties: [
+        { niveau: "havo", vraag: "Het antibioticum bindt aan de ribosomen. Wat is het gevolg op het niveau van de cel?", doel: "cel", jojo: [
+          { niv: "molecuul", t: "Wat maken ribosomen?" },
+          { niv: "cel", t: "Waarvoor heeft een bacterie die nodig om te groeien en te delen?" },
+        ], opties: [
           { t: "De bacterie maakt geen eiwitten meer en kan daardoor niet groeien en delen.", goed: true, waarom: "Ribosomen maken eiwitten, ook de enzymen die nodig zijn voor groei en deling." },
           { t: "De bacterie maakt geen DNA meer, maar deelt nog wel.", waarom: "Zonder eiwitten (enzymen) kan de cel ook niet delen. Het effect op de ribosomen werkt door." },
           { t: "Het antibioticum maakt de afweercellen van de patiënt sterker.", waarom: "Het antibioticum werkt op de bacterie zelf, niet op het afweersysteem van de patiënt." },
           { t: "De ribosomen gaan antistoffen maken tegen het antibioticum.", waarom: "Bacteriën maken geen antistoffen. Dat doen plasmacellen van de patiënt." },
         ] },
-        { niveau: "vwo", vraag: "Volg het effect naar een hoger niveau. Wat verwacht de arts bij de bacteriepopulatie in de longen?", opties: [
+        { niveau: "vwo", vraag: "Volg het effect naar een hoger niveau. Wat verwacht de arts bij de bacteriepopulatie in de longen?", doel: "populatie", jojo: [
+          { niv: "molecuul", t: "Het antibioticum bindt aan de ribosomen. Welke moleculen maakt een ribosoom?" },
+          { niv: "cel", t: "Zonder nieuwe eiwitten (enzymen, bouwstoffen): kan één bacterie dan nog groeien en delen?" },
+          { niv: "populatie", t: "Zoom uit naar alle bacteriën in de longen: wat gebeurt er met het aantal als de bacteriën niet meer delen?" },
+          { niv: "organisme", t: "En de patiënt: wie ruimt de bacteriën op die er nog zijn?" },
+        ], opties: [
           { t: "De populatie groeit niet meer, omdat gevoelige bacteriën niet meer delen; de afweer ruimt ze op.", goed: true, waarom: "Molecuul (binding) → cel (geen deling) → populatie (geen groei) → organisme (herstel)." },
           { t: "De populatie verandert niet, omdat het antibioticum alleen op molecuulniveau werkt.", waarom: "Een effect op molecuulniveau werkt door naar cel, populatie en organisme. Dat is precies systeemdenken (C23.4)." },
           { t: "Alle bacteriën worden door het antibioticum resistent.", waarom: "Het antibioticum veroorzaakt geen resistentie. Het selecteert bacteriën die al resistent waren." },
@@ -34,7 +42,12 @@ window.OEFENSETS = window.OEFENSETS || [];
       vakken: { deel: ["kern (DNA)", "ER met ribosomen", "Golgi-systeem", "mitochondriën"], input: ["aminozuren", "glucose en zuurstof"], output: ["antistoffen", "CO₂"], extern: ["stof die mitochondriën remt"] },
       afleiders: { deel: ["chloroplasten", "celwand"], input: ["antistoffen", "antigenen op MHC-I"], output: ["aminozuren", "glucose"], extern: ["zweetklier", "hoge buitentemperatuur"] },
       vragen: [
-        { niveau: "beide", vraag: "Wat is het effect van de remmer op het niveau van het organisme?", opties: [
+        { niveau: "beide", vraag: "Wat is het effect van de remmer op het niveau van het organisme?", doel: "organisme", jojo: [
+          { niv: "cel", t: "Begin in het systeem: de remmer werkt op de mitochondriën. Wat leveren mitochondriën aan de rest van de plasmacel?" },
+          { niv: "cel", t: "Een plasmacel maakt en exporteert grote hoeveelheden eiwit. Wat gebeurt er met die productie als er minder energie is?" },
+          { niv: "weefsel", t: "Zoom uit: de antistoffen verlaten de cel (output) en komen in lymfe en bloed. Wat verandert daar?" },
+          { niv: "organisme", t: "Zoom verder uit naar het hele lichaam: wat doen antistoffen normaal bij een infectie, en wat betekent minder antistoffen dan voor de patiënt?" },
+        ], opties: [
           { t: "De infectie wordt trager bestreden, omdat er minder antistoffen worden gemaakt.", goed: true, waarom: "Minder energie uit de mitochondriën → minder eiwitsynthese en minder afgifte → minder antistoffen → zwakkere afweer." },
           { t: "Er worden juist meer antistoffen gemaakt om het tekort aan energie te compenseren.", waarom: "Voor het maken en afgeven van antistoffen is energie nodig. Minder energie betekent minder antistoffen." },
           { t: "Geen effect, want antistoffen worden in het bloed gemaakt.", waarom: "Antistoffen worden in de plasmacel gemaakt en daarna aan het bloed afgegeven." },
@@ -61,7 +74,11 @@ window.OEFENSETS = window.OEFENSETS || [];
           { t: "Gesloten: alleen warmte gaat erdoor, geen stoffen.", waarom: "Zweet is een stof die de huid verlaat." },
           { t: "Open, maar alleen voor warmte.", waarom: "Ook stoffen gaan de grens over, zoals zweet en bloed." },
         ] },
-        { niveau: "vwo", vraag: "Bij uitdroging maken de zweetklieren minder zweet. Voorspel het effect op het organisme.", opties: [
+        { niveau: "vwo", vraag: "Bij uitdroging maken de zweetklieren minder zweet. Voorspel het effect op het organisme.", doel: "organisme", jojo: [
+          { niv: "orgaan", t: "In het systeem huid: wat is de output van de zweetklieren, en wat neemt het zweet mee als het verdampt?" },
+          { niv: "orgaan", t: "Minder zweet: verandert de warmteafgifte (output warmte) van de huid?" },
+          { niv: "organisme", t: "Zoom uit: de spieren en organen blijven warmte produceren. Wat gebeurt er met de lichaamstemperatuur als de afgifte daalt?" },
+        ], opties: [
           { t: "De lichaamstemperatuur stijgt verder, omdat er minder warmte wordt afgegeven.", goed: true, waarom: "Minder output van warmte bij gelijke productie: het evenwicht verschuift (C23.4, C26)." },
           { t: "De lichaamstemperatuur daalt, omdat er minder zweet is.", waarom: "Zweet voert warmte af. Minder zweet betekent minder afkoeling." },
           { t: "Geen effect: de bloedvaten nemen de afkoeling volledig over.", waarom: "Verwijde huidvaten helpen, maar kunnen het wegvallen van zweten niet volledig opvangen." },
@@ -97,7 +114,11 @@ window.OEFENSETS = window.OEFENSETS || [];
       vakken: { deel: ["dendritische cellen", "T-helpercellen", "B-cellen"], input: ["lymfe met antigenen"], output: ["geactiveerde afweercellen", "antistoffen"], extern: ["vaccin met viruseiwit"] },
       afleiders: { deel: ["rode bloedcellen", "zweetklieren", "oligodendrocyten"], input: ["zweet", "zuurstof uit de longen"], output: ["zweet", "rode bloedcellen"], extern: ["antibioticum", "hoge buitentemperatuur"] },
       vragen: [
-        { niveau: "vwo", vraag: "Waarom zwelt de lymfeknoop op?", opties: [
+        { niveau: "vwo", vraag: "Waarom zwelt de lymfeknoop op?", doel: "orgaan", jojo: [
+          { niv: "cel", t: "Zoom in: dendritische cellen brengen het virus-eiwit naar de lymfeknoop. Welke cellen worden daar geactiveerd?" },
+          { niv: "cel", t: "Wat doen geactiveerde T-helpercellen en B-cellen direct daarna?" },
+          { niv: "orgaan", t: "Zoom weer uit naar de lymfeknoop: wat gebeurt er met de grootte als er veel meer cellen zijn?" },
+        ], opties: [
           { t: "Passende T-helpercellen en B-cellen worden geactiveerd en delen, waardoor er tijdelijk veel meer cellen zijn.", goed: true, waarom: "Activatie leidt tot deling van precies die cellen met een passende receptor." },
           { t: "Het viruseiwit vermenigvuldigt zich in de lymfeknoop.", waarom: "Een los eiwit kan zich niet vermenigvuldigen." },
           { t: "Er hopen zich antistoffen op die de lymfeknoop niet kunnen verlaten.", waarom: "Antistoffen verlaten de lymfeknoop via lymfe en bloed." },
@@ -118,7 +139,11 @@ window.OEFENSETS = window.OEFENSETS || [];
       vakken: { deel: ["gevoelige bacteriën", "resistente bacteriën"], input: ["voedingsstoffen"], output: ["afvalstoffen"], extern: ["antibioticum"] },
       afleiders: { deel: ["plasmacellen", "mitochondriën"], input: ["zweet", "geheugencellen"], output: ["voedingsstoffen", "antibioticum"], extern: ["vaccin", "koud water"] },
       vragen: [
-        { niveau: "beide", vraag: "Voorspel hoe de populatie er na een week behandeling uitziet.", opties: [
+        { niveau: "beide", vraag: "Voorspel hoe de populatie er na een week behandeling uitziet.", doel: "populatie", jojo: [
+          { niv: "cel", t: "Zoom in op één gevoelige bacterie: wat doet het antibioticum met haar?" },
+          { niv: "cel", t: "En met één resistente bacterie? Wat kan die blijven doen?" },
+          { niv: "populatie", t: "Zoom uit: welke bacteriën worden na een week dus steeds talrijker, in verhouding tot de rest?" },
+        ], opties: [
           { t: "Het aandeel resistente bacteriën in de populatie is groter geworden.", goed: true, waarom: "Gevoelige bacteriën sterven; resistente overleven en delen. Selectie (C27) zichtbaar op populatieniveau." },
           { t: "Alle bacteriën zijn dood.", waarom: "De resistente bacteriën overleven het antibioticum." },
           { t: "De gevoelige bacteriën zijn resistent geworden.", waarom: "Een bacterie wordt niet resistent door het antibioticum. De resistente waren er al." },
