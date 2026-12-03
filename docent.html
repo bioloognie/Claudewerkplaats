@@ -203,7 +203,7 @@
       el("div", { class: "ctx" }, d.context),
       el("table", {}, el("tr", {}, el("th", {}, "vak"), el("th", {}, "goed"), el("th", {}, "foute opties")), rijen),
       vragen.map((v) => el("div", { style: "margin-top:8px" }, el("b", {}, "Vraag: "), v.vraag,
-        v.jojo ? el("div", { class: "meta" }, `Jojo-stappen (${d.niv ? d.niv[0] : ""} → ${v.doel || ""}):`) : null,
+        v.jojo ? el("div", { class: "meta" }, `Schakelstappen (${d.niv ? d.niv[0] : ""} → ${v.doel || ""}):`) : null,
         v.jojo ? el("ol", {}, v.jojo.map((s) => el("li", {}, el("b", {}, s.niv + ": "), s.t))) : null,
         el("ul", {}, v.opties.map((o) => el("li", { class: o.goed ? "goed" : "" }, o.t, o.goed ? "  ✓" : "", el("span", { class: o.goed ? "meta" : "fout" }, `  — ${o.waarom}`)))))));
   }

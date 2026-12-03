@@ -1448,13 +1448,13 @@
     sysTeken();
   }
 
-  // Jojo'en: denkstappen tussen organisatieniveaus, één voor één open te klappen
+  // Schakelen: denkstappen tussen organisatieniveaus, één voor één open te klappen
   const JJ_NIV = ["molecuul", "organel", "cel", "weefsel", "orgaan", "orgaanstelsel", "organisme", "populatie", "ecosysteem"];
   function jojoEl(vr, beantwoord) {
     const toon = vr.stappen;
     if (!vr.open && !beantwoord) return h("button", { class: "jojoknop", onclick: () => { vr.open = true; vr.stappen = 1; sysTeken(); } },
-      "🪀 Kom je er niet uit? Jojo'en tussen de niveaus", h("span", { class: "klein" }, " (stap voor stap)"));
-    if (!vr.open && beantwoord) return h("button", { class: "jojoknop", onclick: () => { vr.open = true; vr.stappen = vr.jojo.length; sysTeken(); } }, "🪀 Bekijk de denkstappen tussen de niveaus");
+      "🔀 Kom je er niet uit? Schakel stap voor stap tussen de niveaus", h("span", { class: "klein" }, " (denkstappen)"));
+    if (!vr.open && beantwoord) return h("button", { class: "jojoknop", onclick: () => { vr.open = true; vr.stappen = vr.jojo.length; sysTeken(); } }, "🔀 Bekijk hoe je tussen de niveaus schakelt");
     const rijen = vr.jojo.slice(0, toon).map((s, i) => {
       const vorige = i ? JJ_NIV.indexOf(vr.jojo[i - 1].niv) : -1, nu = JJ_NIV.indexOf(s.niv);
       const richting = i === 0 ? "start" : nu > vorige ? "↑ uitzoomen" : nu < vorige ? "↓ inzoomen" : "zelfde niveau";
@@ -1463,7 +1463,7 @@
         h("div", { class: "jj-tekst" }, s.t));
     });
     return h("div", { class: "jojo" },
-      h("div", { class: "jj-kop" }, "🪀 Jojo'en: van het systeem naar de vraag"),
+      h("div", { class: "jj-kop" }, "🔀 Schakelen: van het systeem naar de vraag"),
       h("ol", {}, rijen),
       toon < vr.jojo.length ? h("button", { class: "knop tweede klein-knop", onclick: () => { vr.stappen++; sysTeken(); } }, `Volgende stap (${toon} van ${vr.jojo.length})`)
         : h("div", { class: "klein" }, beantwoord ? "Zo ga je van het systeem naar het gevraagde niveau." : "Kies nu het antwoord dat bij de laatste stap past."));
