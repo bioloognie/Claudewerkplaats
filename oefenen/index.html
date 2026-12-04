@@ -353,6 +353,8 @@
   .jj-label { align-self: flex-start; background: var(--acc); color: #fff; font-weight: 800; font-size: .78rem; border-radius: 99px; padding: .15em .7em; }
   .jj-richting { font-size: .78rem; color: var(--grijs); font-weight: 700; }
   @media (max-width: 560px) { .jj-stap { grid-template-columns: 1fr; } }
+  .tiplijst { margin: 6px 0 0; padding-left: 1.2em; }
+  .tiplijst li { margin: 4px 0; }
   /* systeemdiagram */
   .sysdiag { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ext { align-self: center; text-align: center; width: min(320px, 100%); }
@@ -1407,7 +1409,7 @@
         h("button", { class: "knop tweede", onclick: sysHint, disabled: q.pogingen === 0 }, q.hints === 0 ? "Hint (−1 punt)" : q.hints === 1 ? "Laat zien wat goed staat" : "Toon de uitwerking"),
         q.pogingen === 0 ? h("span", { class: "klein" }, "Hints komen vrij na je eerste controle.") : null);
       blok.push(knoppen);
-      if (q.melding) blok.push(h("div", { class: "melding " + q.melding.soort }, q.melding.tekst));
+      if (q.melding) blok.push(h("div", { class: "melding " + q.melding.soort }, q.melding.tekst, q.melding.lijst ? h("ul", { class: "tiplijst" }, q.melding.lijst.map((t) => h("li", {}, t))) : ""));
       if (q.hints >= 1) blok.push(h("div", { class: "melding info" }, h("b", {}, "Hint: "), q.d.vorm === "regelkring" ? "Volg de kring: wat verandert er (verstoring), wie meet dat (sensor), wie vergelijkt met de normwaarde (regelcentrum), wie voert de reactie uit (effector) en wat is het gevolg (effect)? Werkt het effect de verstoring tegen, dan is de terugkoppeling negatief." : "Deelsystemen liggen binnen de grens. Input en output kruisen de grens. Een externe factor komt van buiten en beïnvloedt het systeem. Kijk ook: wat bestaat er níét op dit organisatieniveau?"));
     } else {
       blok.push(h("div", { class: "melding top" }, q.uitwerking ? "Dit is het ingevulde schema (0 punten voor het schema)." : `Schema klopt: +${q.diagramPt} ${q.diagramPt === 1 ? "punt" : "punten"}.`));
@@ -1433,8 +1435,49 @@
     for (const s of soorten(q.d)) { totaal += st[s].length; fout += st[s].filter((x) => !x).length; }
     q.pogingen++;
     if (fout === 0) { q.diagramPt = q.hints > 0 ? 1 : q.pogingen === 1 ? 3 : 2; sr.punten += q.diagramPt; q.fase = "vragen"; return sysTeken(); }
-    q.melding = { soort: "let", tekst: `${totaal - fout} van de ${totaal} vakken kloppen. ` + (q.pogingen === 1 ? "Probeer het nog eens, of vraag een hint." : "") };
+    const tips = sysTips(st);
+    q.melding = { soort: "let", tekst: `${totaal - fout} van de ${totaal} vakken kloppen. Denk hierover na:`, lijst: tips.slice(0, 3).concat(tips.length > 3 ? [`…en nog ${tips.length - 3} ${tips.length - 3 === 1 ? "vak" : "vakken"} om te controleren.`] : []) };
     sysTeken();
+  }
+  // Gerichte tips per fout vak, zonder het antwoord te verklappen
+  const SYS_DEF = {
+    deel: "een onderdeel binnen de systeemgrens, dat zelf meewerkt in het systeem",
+    input: "wat van buiten de systeemgrens naar binnen gaat (stof, energie of informatie)",
+    output: "wat het systeem over de systeemgrens naar buiten afgeeft",
+    extern: "iets buiten het systeem dat invloed heeft op het systeem, zonder zelf onderdeel, input of output te zijn",
+    verstoring: "de verandering die de regelkring in gang zet",
+    sensor: "de zintuigcellen of het orgaan dat de verandering meet",
+    centrum: "de plek die de meting vergelijkt met de normwaarde en een signaal uitstuurt",
+    effector: "het orgaan of weefsel dat de correctie uitvoert",
+    effect: "wat de effectoren bereiken",
+    terugkoppeling: "of het effect de verstoring tegenwerkt (negatief) of versterkt (positief)",
+  };
+  const SYS_VERWAR = {
+    "input>output": "Gaat het het systeem in, of komt het eruit?", "output>input": "Gaat het het systeem in, of komt het eruit?",
+    "deel>input": "Is het een onderdeel van het systeem zelf, of iets dat erin gaat?", "input>deel": "Is het een onderdeel van het systeem zelf, of iets dat erin gaat?",
+    "deel>output": "Is het een onderdeel van het systeem zelf, of iets dat het systeem afgeeft?", "output>deel": "Is het een onderdeel van het systeem zelf, of iets dat het systeem afgeeft?",
+    "extern>input": "Gaat het als stof of energie het systeem in, of beïnvloedt het het systeem alleen van buitenaf?", "input>extern": "Gaat het als stof of energie het systeem in, of beïnvloedt het het systeem alleen van buitenaf?",
+    "extern>deel": "Ligt het binnen de systeemgrens, of erbuiten?", "deel>extern": "Ligt het binnen de systeemgrens, of erbuiten?",
+    "sensor>effector": "Meet het iets, of voert het een correctie uit?", "effector>sensor": "Meet het iets, of voert het een correctie uit?",
+    "centrum>sensor": "Meet het de verandering, of vergelijkt het met de normwaarde?", "sensor>centrum": "Meet het de verandering, of vergelijkt het met de normwaarde?",
+    "centrum>effector": "Stuurt het de correctie aan, of voert het de correctie zelf uit?", "effector>centrum": "Stuurt het de correctie aan, of voert het de correctie zelf uit?",
+    "verstoring>effect": "Is dit de verandering die het begin is, of het resultaat van de correctie?", "effect>verstoring": "Is dit de verandering die het begin is, of het resultaat van de correctie?",
+  };
+  function sysTips(st) {
+    const d = q.d, tips = [], sysNaam = d.systeem || d.titel.replace(/^Regelkring: /, "");
+    if (!st.niv) tips.push(`Organisatieniveau: op welk niveau ligt het systeem zelf (${sysNaam})? Denk aan de reeks molecuul, cel, weefsel, orgaan, organisme, populatie.`);
+    for (const s of soorten(d)) {
+      const naam = soortNaam(d, s).toLowerCase();
+      q.keuze[s].forEach((x, i) => {
+        if (st[s][i]) return;
+        if (q.keuze[s].indexOf(x) !== i) { tips.push(`${soortNaam(d, s)}: je hebt "${x}" twee keer gekozen. Elk vak krijgt iets anders.`); return; }
+        if (d.tips && d.tips[x]) { tips.push(`${soortNaam(d, s)}, "${x}": ${d.tips[x]}`); return; }
+        const ander = soorten(d).find((s2) => s2 !== s && d.vakken[s2].includes(x));
+        if (ander) { tips.push(`"${x}" hoort wel in dit schema, maar niet als ${naam}. ${SYS_VERWAR[s + ">" + ander] || `Een ${naam} is ${SYS_DEF[s]}.`}`); return; }
+        tips.push(`${soortNaam(d, s)}, "${x}": een ${naam} is ${SYS_DEF[s]}. Past "${x}" daarbij, in deze situatie?`);
+      });
+    }
+    return tips;
   }
   function sysHint() {
     if (q.hints === 0) q.hints = 1;

@@ -6,7 +6,7 @@ window.OEFENSETS = window.OEFENSETS || [];
   const NEG = "negatief: het effect werkt de verstoring tegen", POS = "positief: het effect versterkt de verstoring";
   set.diagrammen = (set.diagrammen || []).concat([
     {
-      id: "rk-kou", vorm: "regelkring", niveaus: ["havo", "vwo"], titel: "Regelkring: wachten in de kou",
+      id: "rk-kou", tips: {"de normwaarde stijgt": "Verandert bij kou de normwaarde, of de temperatuur van de huid?", "zweetklieren": "Meten zweetklieren iets? En werken ze bij kou?", "macrofagen": "Macrofagen horen bij de afweer. Meten zij temperatuur?", "schildklier": "Welk deel van de hersenen vergelijkt de temperatuur met de normwaarde?", "huid": "De huid bevat sensoren en effectoren, maar vergelijkt zij met de normwaarde?", "lymfeknopen": "Helpen lymfeknopen tegen kou?", "meer warmteafgifte": "Helpt meer warmteafgifte als je het koud hebt?", "de normwaarde daalt": "Is het doel van de correctie een andere normwaarde, of een temperatuur die bij de normwaarde blijft?", "positief: het effect versterkt de verstoring": "Werkt het effect de afkoeling tegen, of maakt het die erger?"}, vorm: "regelkring", niveaus: ["havo", "vwo"], titel: "Regelkring: wachten in de kou",
       context: "Je wacht in de winter zonder jas op de bus. Je lichaamstemperatuur blijft toch ongeveer 37 °C.",
       vakken: { verstoring: ["de huid koelt af door koude lucht"], sensor: ["temperatuurzintuigen in de huid"], centrum: ["hypothalamus"], effector: ["bloedvaten in de huid", "skeletspieren"], effect: ["minder warmteafgifte en meer warmteproductie"], terugkoppeling: [NEG] },
       afleiders: { verstoring: ["de normwaarde stijgt"], sensor: ["zweetklieren", "macrofagen"], centrum: ["schildklier", "huid"], effector: ["zweetklieren", "lymfeknopen"], effect: ["meer warmteafgifte", "de normwaarde daalt"], terugkoppeling: [POS] },
@@ -30,7 +30,7 @@ window.OEFENSETS = window.OEFENSETS || [];
       ],
     },
     {
-      id: "rk-sport", vorm: "regelkring", niveaus: ["havo", "vwo"], titel: "Regelkring: warm van het sporten",
+      id: "rk-sport", tips: {"het wordt buiten kouder": "Wat verandert er bij het sporten zelf?", "skeletspieren": "Skeletspieren produceren warmte, maar meten zij de temperatuur?", "hart": "Welk deel van de hersenen regelt de temperatuur?", "longen": "Welk deel van de hersenen regelt de temperatuur?", "skeletspieren (rillen)": "Helpt rillen als je het al te warm hebt?", "lymfeknopen": "Helpen lymfeknopen bij afkoelen?", "meer warmteproductie": "Helpt meer warmteproductie als je het al te warm hebt?", "de normwaarde stijgt": "Verandert de normwaarde door te sporten?", "positief: het effect versterkt de verstoring": "Werkt het effect het opwarmen tegen, of maakt het dat erger?"}, vorm: "regelkring", niveaus: ["havo", "vwo"], titel: "Regelkring: warm van het sporten",
       context: "Tijdens een voetbalwedstrijd produceren je spieren veel warmte. Toch stijgt je lichaamstemperatuur maar weinig.",
       vakken: { verstoring: ["de spieren produceren veel warmte"], sensor: ["temperatuurgevoelige zenuwcellen die het bloed meten"], centrum: ["hypothalamus"], effector: ["zweetklieren", "bloedvaten in de huid"], effect: ["meer warmteafgifte"], terugkoppeling: [NEG] },
       afleiders: { verstoring: ["het wordt buiten kouder"], sensor: ["zweetklieren", "skeletspieren"], centrum: ["hart", "longen"], effector: ["skeletspieren (rillen)", "lymfeknopen"], effect: ["meer warmteproductie", "de normwaarde stijgt"], terugkoppeling: [POS] },
@@ -44,7 +44,7 @@ window.OEFENSETS = window.OEFENSETS || [];
       ],
     },
     {
-      id: "rk-koorts", vorm: "regelkring", niveaus: ["havo", "vwo"], titel: "Regelkring: het begin van koorts",
+      id: "rk-koorts", tips: {"het virus produceert warmte": "Waar komt de warmte bij koorts vandaan, en wat verandert er in de hypothalamus?", "macrofagen": "Macrofagen geven stoffen af, maar meten zij de temperatuur?", "lymfeknoop": "Welk deel van de hersenen bevat de normwaarde voor temperatuur?", "zweetklieren": "Moet het lichaam aan het begin van koorts warmer of koeler worden?", "plasmacellen": "Plasmacellen maken antistoffen. Verhogen zij de temperatuur?", "de temperatuur daalt naar 37 °C": "Waar stuurt de regelkring naartoe als de normwaarde hoger is gezet?", "positief: het effect versterkt de verstoring": "Regelt het lichaam naar de (nieuwe) normwaarde toe, of steeds verder ervan af?"}, vorm: "regelkring", niveaus: ["havo", "vwo"], titel: "Regelkring: het begin van koorts",
       context: "Bij een griepinfectie krijgt iemand het koud en gaat rillen, terwijl zijn temperatuur stijgt naar 39 °C.",
       vakken: { verstoring: ["signaalstoffen van macrofagen verhogen de normwaarde"], sensor: ["temperatuurzintuigen"], centrum: ["hypothalamus"], effector: ["bloedvaten in de huid", "skeletspieren"], effect: ["de temperatuur stijgt naar de nieuwe normwaarde"], terugkoppeling: [NEG] },
       afleiders: { verstoring: ["het virus produceert warmte"], sensor: ["macrofagen"], centrum: ["lymfeknoop"], effector: ["zweetklieren", "plasmacellen"], effect: ["de temperatuur daalt naar 37 °C"], terugkoppeling: [POS] },

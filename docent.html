@@ -202,6 +202,7 @@
       el("h3", {}, d.titel), el("div", { class: "meta" }, d.vorm === "regelkring" ? "C26 regelkring" : `C23 systeem: ${d.systeem}`),
       el("div", { class: "ctx" }, d.context),
       el("table", {}, el("tr", {}, el("th", {}, "vak"), el("th", {}, "goed"), el("th", {}, "foute opties")), rijen),
+      d.tips ? el("div", { style: "margin-top:6px" }, el("b", {}, "Tips bij foute opties:"), el("ul", {}, Object.entries(d.tips).map(([k, t]) => el("li", {}, el("span", { class: "fout" }, k), `: ${t}`)))) : null,
       vragen.map((v) => el("div", { style: "margin-top:8px" }, el("b", {}, "Vraag: "), v.vraag,
         v.jojo ? el("div", { class: "meta" }, `Schakelstappen (${d.niv ? d.niv[0] : ""} → ${v.doel || ""}):`) : null,
         v.jojo ? el("ol", {}, v.jojo.map((s) => el("li", {}, el("b", {}, s.niv + ": "), s.t))) : null,

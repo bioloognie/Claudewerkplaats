@@ -7,7 +7,7 @@ window.OEFENSETS = window.OEFENSETS || [];
   const set = window.OEFENSETS.find((s) => s.id === "tryout1");
   set.diagrammen = [
     {
-      id: "d-bacterie", niveaus: ["havo", "vwo"], titel: "Een bacterie en een antibioticum",
+      id: "d-bacterie", tips: {"celkern": "Een bacterie is een prokaryoot. Wat betekent dat voor een kern?", "mitochondriën": "Een bacterie is een prokaryoot. Welke organellen heeft die niet?", "Golgi-systeem": "Een bacterie is een prokaryoot. Welke organellen heeft die niet?", "antistoffen": "Antistoffen komen van de patiënt. Gaan die als bouwstof de bacterie in?", "zonlicht": "De bacterie zit in de longen. Gebruikt zij licht als energiebron?", "glucose": "Maakt een bacterie in de longen glucose, of neemt zij het op?", "geheugencellen": "Geheugencellen zijn cellen van de patiënt, geen product van de bacterie.", "temperatuurzintuig": "Een temperatuurzintuig is een deel van de patiënt dat temperatuur meet. Heeft dat invloed op deze bacterie?", "plasmacel": "Plasmacellen zijn cellen van de patiënt. Hebben ze direct invloed op de werking van het antibioticum?"}, niveaus: ["havo", "vwo"], titel: "Een bacterie en een antibioticum",
       context: "Een bacterie leeft in de longen van een patiënt. De patiënt krijgt een antibioticum dat aan de ribosomen van bacteriën bindt.",
       systeem: "één bacterie", niv: ["cel"],
       vakken: { deel: ["DNA", "ribosomen", "enzymen"], input: ["voedingsstoffen"], output: ["afvalstoffen (o.a. CO₂)", "dochtercellen"], extern: ["antibioticum"] },
@@ -36,7 +36,7 @@ window.OEFENSETS = window.OEFENSETS || [];
       ],
     },
     {
-      id: "d-plasmacel", niveaus: ["havo", "vwo"], titel: "Een plasmacel aan het werk",
+      id: "d-plasmacel", tips: {"chloroplasten": "Een plasmacel is een dierlijke cel. Welke organellen heeft die niet?", "celwand": "Een plasmacel is een dierlijke cel. Heeft die een celwand?", "antigenen op MHC-I": "Antigenen op MHC-I worden gepresenteerd aan T-cellen. Gaan die als stof de plasmacel in?", "glucose": "Maakt een plasmacel glucose, of gebruikt zij het?", "zweetklier": "Heeft een zweetklier iets te maken met de antistofproductie in deze situatie?", "hoge buitentemperatuur": "Speelt de buitentemperatuur een rol in deze proef?"}, niveaus: ["havo", "vwo"], titel: "Een plasmacel aan het werk",
       context: "Een plasmacel maakt grote hoeveelheden antistoffen. Een onderzoeker voegt een stof toe die de mitochondriën remt.",
       systeem: "plasmacel", niv: ["cel"],
       vakken: { deel: ["kern (DNA)", "ER met ribosomen", "Golgi-systeem", "mitochondriën"], input: ["aminozuren", "glucose en zuurstof"], output: ["antistoffen", "CO₂"], extern: ["stof die mitochondriën remt"] },
@@ -62,7 +62,7 @@ window.OEFENSETS = window.OEFENSETS || [];
       ],
     },
     {
-      id: "d-huid", niveaus: ["havo", "vwo"], titel: "De huid op een warme dag",
+      id: "d-huid", tips: {"skeletspieren": "Liggen de skeletspieren in de huid?", "hypothalamus": "De hypothalamus stuurt de huid aan, maar ligt die in de huid zelf?", "lymfeknoop": "Ligt een lymfeknoop in de huid, en speelt die een rol bij de temperatuur?", "antistoffen": "Hebben antistoffen iets met temperatuurregeling te maken?", "glucose": "Geeft de huid glucose af aan de omgeving?", "griepvirus": "Speelt een virus een rol in deze situatie (fietsen op een warme dag)?", "antibioticum": "Speelt een medicijn een rol in deze situatie?"}, niveaus: ["havo", "vwo"], titel: "De huid op een warme dag",
       context: "Op een warme dag fiets je naar school. Je huid helpt je lichaamstemperatuur te regelen.",
       systeem: "huid", niv: ["orgaan"],
       vakken: { deel: ["zweetklieren", "bloedvaten", "temperatuurzintuigen"], input: ["warm bloed", "orthosympathische impulsen"], output: ["zweet", "warmte"], extern: ["hoge buitentemperatuur"] },
@@ -87,7 +87,7 @@ window.OEFENSETS = window.OEFENSETS || [];
       ],
     },
     {
-      id: "d-zwemmer", niveaus: ["havo"], titel: "Een zwemmer in koud water",
+      id: "d-zwemmer", tips: {"lymfeknoop": "Speelt een lymfeknoop een rol bij warm blijven in koud water?", "Golgi-systeem": "Het systeem is het hele lichaam. Is een organel dan een passend deelsysteem?", "ribosomen": "Het systeem is het hele lichaam. Is een organel dan een passend deelsysteem?", "warmte uit het water": "Het water is kouder dan het lichaam. Welke kant op stroomt de warmte?", "zweet": "Zweet je in koud water? En gaat zweet het lichaam in of uit?", "zuurstof": "Neemt het lichaam zuurstof op of geeft het die af?", "glucose": "Geeft het lichaam glucose af aan het water?", "antibioticum": "Speelt een medicijn een rol bij afkoeling in water?", "vaccin": "Speelt een vaccin een rol bij afkoeling in water?"}, niveaus: ["havo"], titel: "Een zwemmer in koud water",
       context: "Een zwemmer ligt een half uur in water van 15 °C.",
       systeem: "het lichaam van de zwemmer", niv: ["organisme"],
       vakken: { deel: ["hypothalamus", "bloedvaten in de huid", "skeletspieren"], input: ["voedingsstoffen en zuurstof"], output: ["warmte", "CO₂"], extern: ["koud water"] },
@@ -108,7 +108,7 @@ window.OEFENSETS = window.OEFENSETS || [];
       ],
     },
     {
-      id: "d-lymfeknoop", niveaus: ["vwo"], titel: "Een lymfeknoop na een vaccinatie",
+      id: "d-lymfeknoop", tips: {"rode bloedcellen": "Werken rode bloedcellen mee aan de afweerreactie in de lymfeknoop?", "zweetklieren": "Liggen zweetklieren in een lymfeknoop?", "oligodendrocyten": "Oligodendrocyten horen bij het zenuwstelsel. Liggen die in een lymfeknoop?", "zweet": "Heeft zweet iets met een lymfeknoop te maken?", "zuurstof uit de longen": "Elke cel gebruikt zuurstof, maar is dat hier de input die de reactie in gang zet?", "antibioticum": "Er is gevaccineerd met een virus-eiwit. Speelt een antibioticum dan een rol?", "hoge buitentemperatuur": "Speelt de buitentemperatuur een rol bij deze afweerreactie?"}, niveaus: ["vwo"], titel: "Een lymfeknoop na een vaccinatie",
       context: "Na een vaccinatie met een virus-eiwit (geen heel virus) zwelt een lymfeknoop in de oksel een paar dagen op.",
       systeem: "lymfeknoop", niv: ["orgaan"],
       vakken: { deel: ["dendritische cellen", "T-helpercellen", "B-cellen"], input: ["lymfe met antigenen"], output: ["geactiveerde afweercellen", "antistoffen"], extern: ["vaccin met viruseiwit"] },
@@ -133,7 +133,7 @@ window.OEFENSETS = window.OEFENSETS || [];
       ],
     },
     {
-      id: "d-populatie", niveaus: ["havo", "vwo"], titel: "Een bacteriepopulatie in een patiënt",
+      id: "d-populatie", tips: {"plasmacellen": "Plasmacellen zijn cellen van de patiënt. Horen die bij de bacteriepopulatie?", "mitochondriën": "Bacteriën zijn prokaryoten. Hebben ze mitochondriën?", "zweet": "Heeft zweet iets met de groei van deze bacteriepopulatie te maken?", "geheugencellen": "Geheugencellen zijn cellen van de patiënt. Gaan die als stof de bacteriepopulatie in?", "vaccin": "Is er in deze situatie gevaccineerd?", "koud water": "Speelt koud water een rol in deze situatie?"}, niveaus: ["havo", "vwo"], titel: "Een bacteriepopulatie in een patiënt",
       context: "In een patiënt leeft een populatie bacteriën. Enkele bacteriën zijn door een mutatie resistent tegen een antibioticum. De patiënt krijgt dat antibioticum.",
       systeem: "bacteriepopulatie in de patiënt", niv: ["populatie"],
       vakken: { deel: ["gevoelige bacteriën", "resistente bacteriën"], input: ["voedingsstoffen"], output: ["afvalstoffen"], extern: ["antibioticum"] },
