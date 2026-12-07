@@ -11,7 +11,7 @@
   - Leg het uit (C21 · C23 · C26 · C27 · E41): open vragen met rubriek
   - Welke denkwijze? (C20 t/m C27)
 - `oefenen/content/*.js`: alle oefenstof, per onderdeel een bestand. Inhoud aanpassen gebeurt hier.
-- `docent.html`: links en embedcodes per onderdeel en **Inhoud nakijken** (alle vragen met antwoorden, foute opties en uitleg, per niveau, af te drukken).
+- `docent.html`: links en embedcodes per onderdeel. Het overzicht met alle antwoorden staat bewust niet online; dat is een apart bestand voor docenten.
   https://bioloognie.github.io/Claudewerkplaats/docent.html
 
 Links: `oefenen/?thema=tryout1&niveau=havo|vwo` en eventueel

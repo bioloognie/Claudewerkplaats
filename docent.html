@@ -40,34 +40,17 @@
 <div class="wrap">
   <h1>Docentpagina</h1>
   <p>Per onderdeel de link en de embedcode voor Learnbeat. Kies <b>Kopieer link</b> als Learnbeat om een webadres vraagt, of <b>Kopieer embedcode</b> voor een HTML- of embedblok. Met <b>Bekijk</b> zie je het onderdeel hieronder zoals een leerling het ziet.</p>
+  <p class="klein">Het overzicht met alle antwoorden staat bewust niet op deze openbare pagina. Vraag het bestand <i>inhoud-docent.html</i> op bij de maker.</p>
   <div class="kaart">
     <label class="klein">Hoogte van het venster in Learnbeat: <input class="hoogte" id="hoogte" type="number" value="900" min="400" step="50"> pixels</label>
     <div class="klein" id="basis"></div>
   </div>
   <div id="lijst"></div>
-  <div class="kaart" id="inhoud">
-    <h2>Inhoud nakijken</h2>
-    <p class="klein">Alle oefenstof met de goede antwoorden, de foute opties en de uitleg die leerlingen te zien krijgen. Bij oefeningen met wisselende getallen zie je één voorbeeld; met <b>Ander voorbeeld</b> krijg je een nieuwe variant.</p>
-    <div class="rij">
-      <label><input type="radio" name="niv" value="havo" checked> havo</label>
-      <label><input type="radio" name="niv" value="vwo"> vwo</label>
-      <button type="button" id="printknop">Afdrukken</button>
-    </div>
-    <div id="inhoudlijst"></div>
-  </div>
   <div class="kaart" id="voorbeeldkaart" style="display:none">
     <h2 id="voorbeeldtitel"></h2>
     <div class="voorbeeld"><iframe id="voorbeeld" title="voorbeeld"></iframe></div>
   </div>
 </div>
-<script src="oefenen/content/tryout1-afweer.js"></script>
-<script src="oefenen/content/tryout1-systemen.js"></script>
-<script src="oefenen/content/tryout1-regelkringen.js"></script>
-<script src="oefenen/content/tryout1-grafieken.js"></script>
-<script src="oefenen/content/tryout1-rekenen.js"></script>
-<script src="oefenen/content/tryout1-structuur.js"></script>
-<script src="oefenen/content/tryout1-uitleg.js"></script>
-<script src="oefenen/content/tryout1-open.js"></script>
 <script>
 (() => {
   // Thema's en onderdelen. Nieuw thema (try-out 2): voeg hier een regel toe.
@@ -146,6 +129,7 @@
     lijst.append(kaart);
   }
 
+  if (document.getElementById("inhoud")) {
   // ---------------- Inhoud nakijken ----------------
   const SET = (window.OEFENSETS || []).find((s) => s.id === "tryout1") || {};
   const toeval = { kies: (a) => a[Math.floor(Math.random() * a.length)], int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), getal: (a, b) => a + Math.random() * (b - a) };
@@ -238,6 +222,7 @@
   document.querySelectorAll('input[name="niv"]').forEach((r) => r.addEventListener("change", inhoud));
   document.getElementById("printknop").addEventListener("click", () => { document.querySelectorAll("details.onderdeel").forEach((x) => (x.open = true)); window.print(); });
   inhoud();
+  }
 })();
 </script>
 </body>
