@@ -79,9 +79,14 @@
       { kop: "Verbreding: auto-immuunziekte", tekst: [
         "Normaal reageert de verworven afweer niet op lichaamseigen antigenen. Bij een auto-immuunziekte gaat dat mis. Voorbeeld: bij **diabetes type 1** doden cytotoxische T-cellen de bètacellen in de alvleesklier, waardoor er geen insuline meer wordt gemaakt. Insuline spuiten vervangt het hormoon (het gevolg), maar stopt de afweerreactie (de oorzaak) niet.",
       ] },
-      { kop: "Extra voor vwo: R₀ en groepsimmuniteit", niveaus: ["vwo"], lijst: [
-        "**R₀**: het aantal mensen dat één zieke gemiddeld besmet als niemand immuun is.",
-        "**Drempel voor groepsimmuniteit** = 1 − 1/R₀: zo'n deel van de bevolking moet immuun zijn.",
+      { kop: "R₀ en groepsimmuniteit", lijst: [
+        "**R₀**: het aantal mensen dat één zieke gemiddeld besmet in een bevolking waarin niemand immuun is.",
+        "Is R₀ groter dan 1, dan maakt elke zieke meer dan één nieuwe zieke: de uitbraak groeit.",
+        "**Groepsimmuniteit**: zoveel mensen zijn immuun dat één zieke gemiddeld minder dan één ander besmet. Ook wie zelf niet immuun is (een baby, iemand na een transplantatie) wordt zo beschermd.",
+        "**Drempel** = 1 − 1/R₀: zo'n deel van de bevolking moet immuun zijn. Hoe hoger R₀, hoe hoger de drempel.",
+        "Voorbeeld: mazelen heeft R₀ ≈ 15. Drempel = 1 − 1/15 ≈ 0,93: ongeveer 93% van de bevolking moet immuun zijn.",
+      ] },
+      { kop: "Extra voor vwo: vaccineffectiviteit en R_eff", niveaus: ["vwo"], lijst: [
         "Niet iedere gevaccineerde is immuun. Benodigde **vaccinatiegraad** = drempel ÷ effectiviteit E.",
         "**R_eff** = R₀ × (1 − p × E), met p de vaccinatiegraad. Is R_eff groter dan 1, dan kan een uitbraak groeien.",
       ] },
@@ -97,6 +102,8 @@
         waarom: [null, "Rh⁺-bloed heeft antigeen D. Daartegen kan hij anti-D gaan maken.", "Bloed A heeft antigeen A; hij heeft anti-A in zijn plasma.", "Bloed AB heeft antigeen A; hij heeft anti-A in zijn plasma."] },
       { vraag: "Een vrouw met Rh⁻ krijgt voor het eerst Rh⁺-bloed. Wat gebeurt er?", opties: ["Geen directe reactie, maar ze maakt anti-D en geheugencellen; bij een volgende keer volgt wel een reactie.", "Meteen een heftige reactie, omdat ze al anti-D heeft.", "Niets, nu niet en later ook niet.", "Haar eigen rode bloedcellen worden Rh⁺."], goed: 0,
         waarom: [null, "Anti-D heb je niet van nature; dat ontstaat pas na contact.", "Het eerste contact sensibiliseert: een volgende keer volgt wel een reactie.", "Haar eigen cellen veranderen niet: dat is erfelijk bepaald."] },
+      { vraag: "Ziekte X heeft R₀ = 3, ziekte Y heeft R₀ = 12. Wat klopt?", opties: ["Voor groepsimmuniteit tegen Y moet een groter deel van de bevolking immuun zijn dan tegen X.", "Voor groepsimmuniteit tegen X moet een groter deel van de bevolking immuun zijn dan tegen Y.", "Voor beide ziekten is de drempel even hoog.", "Tegen Y is groepsimmuniteit niet nodig, want R₀ is groter dan 1."], goed: 0,
+        waarom: [null, "Drempel = 1 − 1/R₀: bij X 1 − 1/3 ≈ 67%, bij Y 1 − 1/12 ≈ 92%.", "De drempel hangt af van R₀: hoe hoger R₀, hoe hoger de drempel.", "Juist bij R₀ groter dan 1 groeit een uitbraak; dan is groepsimmuniteit nodig."] },
       { soort: "invul", vraag: "Vul de ontbrekende woorden in.",
         tekst: "Bij het eerste contact met een allergeen maken plasmacellen [[IgE]]. Dat bindt aan [[mestcellen|mestcel]]. Dit eerste contact heet [[sensibilisatie|sensibilisering|sensibiliseren]]. Bij een volgend contact geven de mestcellen [[histamine]] af.",
         uitleg: "IgE op mestcellen; eerste contact = sensibilisatie; tweede contact = histamine." },
@@ -226,6 +233,23 @@
   // ===================================================================
   const nl = (x, d = 1) => x.toLocaleString("nl-NL", { maximumFractionDigits: d });
   set.rekenen.push({
+    id: "r-r0-havo", niveaus: ["havo"], titel: "Groepsimmuniteit en R₀", denkwijze: "C22 · E40",
+    maak(r) {
+      const ziekten = [["mazelen", 15], ["waterpokken", 10], ["bof", 5], ["rodehond", 6], ["griep", 2], ["polio", 6], ["kinkhoest", 15]];
+      const [naam, R0] = r.kies(ziekten);
+      if (r.kies([true, false])) {
+        const drempel = 1 - 1 / R0;
+        return { context: `Bij ${naam} besmet één zieke in een bevolking zonder immuniteit gemiddeld ${R0} anderen (R₀ ≈ ${R0}).`, vraag: "Bereken welk percentage van de bevolking immuun moet zijn voor groepsimmuniteit. Rond af op een heel getal.", soort: "getal", antwoord: Math.round(drempel * 100), marge: 0.6, eenheid: "%",
+          uitleg: ["Drempel = 1 − 1/R₀.", `1 − 1/${R0} = 1 − ${nl(1 / R0, 3)} = ${nl(drempel, 3)}.`, `Dat is ongeveer ${Math.round(drempel * 100)}% van de bevolking.`] };
+      }
+      const [a, b] = r.kies([[["griep", 2], ["mazelen", 15]], [["bof", 5], ["kinkhoest", 15]], [["griep", 2], ["waterpokken", 10]], [["rodehond", 6], ["mazelen", 15]]]);
+      const omdraai = r.kies([true, false]), x = omdraai ? b : a, y = omdraai ? a : b, hoog = x[1] > y[1] ? x : y;
+      return { soort: "mc", context: `${x[0][0].toUpperCase() + x[0].slice(1)} heeft R₀ ≈ ${x[1]}; ${y[0]} heeft R₀ ≈ ${y[1]}.`, vraag: "Voor welke ziekte moet een groter deel van de bevolking immuun zijn om een uitbraak te voorkomen?",
+        opties: [hoog[0], hoog === x ? y[0] : x[0], "voor beide even groot", "dat hangt niet van R₀ af"], goed: 0,
+        waarom: [null, "Drempel = 1 − 1/R₀: hoe hoger R₀, hoe groter het deel dat immuun moet zijn.", "De drempel hangt af van R₀, en die verschilt.", "De drempel = 1 − 1/R₀ hangt juist van R₀ af."],
+        uitleg: [`Drempel ${x[0]}: 1 − 1/${x[1]} ≈ ${Math.round((1 - 1 / x[1]) * 100)}%.`, `Drempel ${y[0]}: 1 − 1/${y[1]} ≈ ${Math.round((1 - 1 / y[1]) * 100)}%.`, "Hoe besmettelijker een ziekte (hogere R₀), hoe meer mensen immuun moeten zijn."] };
+    },
+  }, {
     id: "r-r0", niveaus: ["vwo"], titel: "Groepsimmuniteit en R₀", denkwijze: "C22 · E40",
     maak(r) {
       const R0 = r.kies([4, 5, 6, 8, 10, 12, 15]), E = r.kies([0.8, 0.85, 0.9, 0.95, 0.97]);
