@@ -355,6 +355,10 @@
   @media (max-width: 560px) { .jj-stap { grid-template-columns: 1fr; } }
   .tiplijst { margin: 6px 0 0; padding-left: 1.2em; }
   .tiplijst li { margin: 4px 0; }
+  .startbalk { background: var(--acc-licht); border-radius: 14px; padding: 12px 14px; margin: 4px 0 12px; }
+  .knop.groot-start { font-size: 1.1rem; padding: .75em 1.4em; animation: puls 2.4s ease-in-out infinite; }
+  details.zowerkt { margin: 0 0 12px; }
+  details.zowerkt > summary { cursor: pointer; font-family: var(--kop); font-weight: 700; font-size: 1.1rem; color: var(--ink); padding: 4px 0; }
   /* systeemdiagram */
   .sysdiag { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ext { align-self: center; text-align: center; width: min(320px, 100%); }
@@ -575,16 +579,16 @@
       kop(),
       h("div", { class: "kaart" },
         vastOnderdeel ? "" : h("div", { class: "rij", style: "margin-bottom:8px" }, menuKnop()),
-        h("h2", {}, "Zo werkt het"),
-        h("ul", { class: "uitleg" },
-          h("li", {}, "Je krijgt een begin en een eind. Bouw de keten ertussen: tik op een kaartje om het toe te voegen, en gebruik ↑ ↓ ✕ om te schuiven of terug te leggen."),
-          h("li", {}, `Elke keten heeft ${max} stappen: ${niveau === "vwo" ? "volgorde, foute kaartjes eruit, en organisatieniveaus erbij" : "volgorde, en daarna foute kaartjes eruit"}. Een keten is beheerst als je de laatste stap in één keer goed hebt, zonder hint.${niveau === "vwo" ? " Heb je een stap in één keer goed, dan sla je de tussenstap over." : ""}`),
-          h("li", {}, "Ketens die je nog niet beheerst, komen vaker terug. Elke ronde krijg je andere foute kaartjes.")),
-        h("div", { class: "raster" }, tegels),
-        h("div", { class: "rij" },
-          h("button", { class: "knop", onclick: nieuweRonde }, voortgang.rondes ? "Start een nieuwe ronde" : "Start de eerste ronde"),
+        h("div", { class: "rij startbalk" },
+          h("button", { class: "knop groot-start", onclick: nieuweRonde }, voortgang.rondes ? "Start een nieuwe ronde" : "Start de eerste ronde"),
           h("span", { class: "klein" }, tekst),
           voortgang.record ? h("span", { class: "klein" }, `Je record: ${voortgang.record} van ${RONDE * 3} punten in één ronde.`) : null),
+        h("details", { class: "zowerkt", open: !voortgang.rondes }, h("summary", {}, "Zo werkt het"),
+          h("ul", { class: "uitleg" },
+          h("li", {}, "Je krijgt een begin en een eind. Bouw de keten ertussen: tik op een kaartje om het toe te voegen, en gebruik ↑ ↓ ✕ om te schuiven of terug te leggen."),
+          h("li", {}, `Elke keten heeft ${max} stappen: ${niveau === "vwo" ? "volgorde, foute kaartjes eruit, en organisatieniveaus erbij" : "volgorde, en daarna foute kaartjes eruit"}. Een keten is beheerst als je de laatste stap in één keer goed hebt, zonder hint.${niveau === "vwo" ? " Heb je een stap in één keer goed, dan sla je de tussenstap over." : ""}`),
+          h("li", {}, "Ketens die je nog niet beheerst, komen vaker terug. Elke ronde krijg je andere foute kaartjes."))),
+        h("div", { class: "raster" }, tegels),
         h("div", { class: "rij", style: "margin-top:14px" },
           h("button", { class: "knop tweede", onclick: () => { if (confirmWis()) { opslag.wis(sleutel); laadNiveau(niveau); start(); } } }, "Voortgang wissen"))));
   }
@@ -818,14 +822,14 @@
       h("div", { class: "kaart" },
         rondeBanner(ronde.nr, ronde.punten, max),
         record && ronde.nr > 1 ? h("div", { class: "melding top" }, "Nieuw persoonlijk record!") : null,
-        h("table", { class: "tabel" }, ronde.uitslag.map((u) => h("tr", {},
-          h("td", {}, u.titel), h("td", {}, `${u.pt} ${u.pt === 1 ? "punt" : "punten"}`),
-          h("td", { class: "omhoog" }, u.verandering === "beheerst" ? "✓ beheerst" : u.verandering ? "↑ " + u.verandering : "")))),
-        h("p", {}, aansporing),
         h("div", { class: "rij" },
           h("button", { class: "knop", onclick: nieuweRonde }, "Nog een ronde"),
           h("button", { class: "knop tweede", onclick: start }, "Naar het overzicht"),
           vastOnderdeel ? null : h("button", { class: "knop tweede", onclick: menu }, "Menu")),
+        h("table", { class: "tabel" }, ronde.uitslag.map((u) => h("tr", {},
+          h("td", {}, u.titel), h("td", {}, `${u.pt} ${u.pt === 1 ? "punt" : "punten"}`),
+          h("td", { class: "omhoog" }, u.verandering === "beheerst" ? "✓ beheerst" : u.verandering ? "↑ " + u.verandering : "")))),
+        h("p", {}, aansporing),
         h("div", { style: "margin-top:16px" },
           h("div", { class: "klein" }, "Code voor Learnbeat (kopieer en plak bij de vraag onder deze oefening):"),
           h("div", { class: "code" }, code))));
@@ -1317,17 +1321,17 @@
       kopSys(),
       h("div", { class: "kaart" },
         vastOnderdeel ? "" : h("div", { class: "rij", style: "margin-bottom:8px" }, menuKnop()),
-        h("h2", {}, "Zo werkt het"),
-        h("ul", { class: "uitleg" },
+        h("div", { class: "rij startbalk" },
+          h("button", { class: "knop groot-start", onclick: sysNieuweRonde }, sysVg.rondes ? "Start een nieuwe ronde" : "Start de eerste ronde"),
+          h("span", { class: "klein" }, b === diagrammen.length ? "Alles beheerst. Een herhalingsronde houdt het vers." : `Een ronde = ${SYS_RONDE} diagrammen, ongeveer 6 minuten.`),
+          sysVg.record ? h("span", { class: "klein" }, `Je record: ${sysVg.record} punten in één ronde.`) : null),
+        h("details", { class: "zowerkt", open: !sysVg.rondes }, h("summary", {}, "Zo werkt het"),
+          h("ul", { class: "uitleg" },
           h("li", {}, "Systeemdiagram: kies het organisatieniveau, de deelsystemen binnen de grens, de input en output die de grens kruisen, en de externe factor die van buiten invloed heeft."),
           h("li", {}, "Regelkring: kies de verstoring, de sensor, het regelcentrum, de effectoren, het effect en het soort terugkoppeling."),
           h("li", {}, "Klopt het diagram, dan krijg je één of twee vragen: wat doet een verstoring, is het systeem open of gesloten, wat is emergentie?"),
-          h("li", {}, "Stap 1 heeft weinig foute opties, stap 2 meer. Een diagram is beheerst als je stap 2 in één keer goed hebt én de vragen in één keer goed beantwoordt.")),
+          h("li", {}, "Stap 1 heeft weinig foute opties, stap 2 meer. Een diagram is beheerst als je stap 2 in één keer goed hebt én de vragen in één keer goed beantwoordt."))),
         h("div", { class: "raster" }, tegels),
-        h("div", { class: "rij" },
-          h("button", { class: "knop", onclick: sysNieuweRonde }, sysVg.rondes ? "Start een nieuwe ronde" : "Start de eerste ronde"),
-          h("span", { class: "klein" }, b === diagrammen.length ? "Alles beheerst. Een herhalingsronde houdt het vers." : `Een ronde = ${SYS_RONDE} diagrammen, ongeveer 6 minuten.`),
-          sysVg.record ? h("span", { class: "klein" }, `Je record: ${sysVg.record} punten in één ronde.`) : null),
         h("div", { class: "rij", style: "margin-top:14px" },
           h("button", { class: "knop tweede", onclick: () => { if (confirmWis()) { opslag.wis(sysSleutel); laadSys(); sysStart(); } } }, "Voortgang wissen"))));
   }
@@ -1564,14 +1568,14 @@
       h("div", { class: "kaart" },
         rondeBanner(sr.nr, sr.punten, sr.max),
         record && sr.nr > 1 ? h("div", { class: "melding top" }, "Nieuw persoonlijk record!") : null,
-        h("table", { class: "tabel" }, sr.uitslag.map((u) => h("tr", {},
-          h("td", {}, u.titel), h("td", {}, `${u.pt} van ${u.max}`),
-          h("td", { class: "omhoog" }, u.verandering === "beheerst" ? "✓ beheerst" : u.verandering ? "↑ " + u.verandering : "")))),
-        h("p", {}, rest === 0 ? "Alle diagrammen beheerst. Knap! Probeer ook de ketenpuzzel, of doe later een herhalingsronde." : `Nog ${rest} ${rest === 1 ? "diagram" : "diagrammen"} te gaan. Wat nog lastig was, komt terug met andere foute opties.`),
         h("div", { class: "rij" },
           h("button", { class: "knop", onclick: sysNieuweRonde }, "Nog een ronde"),
           h("button", { class: "knop tweede", onclick: sysStart }, "Naar het overzicht"),
           vastOnderdeel ? null : h("button", { class: "knop tweede", onclick: menu }, "Menu")),
+        h("table", { class: "tabel" }, sr.uitslag.map((u) => h("tr", {},
+          h("td", {}, u.titel), h("td", {}, `${u.pt} van ${u.max}`),
+          h("td", { class: "omhoog" }, u.verandering === "beheerst" ? "✓ beheerst" : u.verandering ? "↑ " + u.verandering : "")))),
+        h("p", {}, rest === 0 ? "Alle diagrammen beheerst. Knap! Probeer ook de ketenpuzzel, of doe later een herhalingsronde." : `Nog ${rest} ${rest === 1 ? "diagram" : "diagrammen"} te gaan. Wat nog lastig was, komt terug met andere foute opties.`),
         h("div", { style: "margin-top:16px" },
           h("div", { class: "klein" }, "Code voor Learnbeat (kopieer en plak bij de vraag onder deze oefening):"),
           h("div", { class: "code" }, code))));
@@ -1693,14 +1697,14 @@
       $app.replaceChildren(kopO(),
         h("div", { class: "kaart" },
           vastOnderdeel ? "" : h("div", { class: "rij", style: "margin-bottom:8px" }, menuKnop()),
-          h("h2", {}, "Zo werkt het"),
-          h("ul", { class: "uitleg" }, cfg.uitleg.map((t) => h("li", {}, t)),
-            h("li", {}, `Een oefening is beheerst als je hem ${NODIG} keer achter elkaar in één keer goed hebt. Elke keer krijg je een andere variant.`)),
-          h("div", { class: "raster" }, tegels),
-          h("div", { class: "rij" },
-            h("button", { class: "knop", onclick: o.nieuweRonde }, vg.rondes ? "Start een nieuwe ronde" : "Start de eerste ronde"),
+          h("div", { class: "rij startbalk" },
+            h("button", { class: "knop groot-start", onclick: o.nieuweRonde }, vg.rondes ? "Start een nieuwe ronde" : "Start de eerste ronde"),
             h("span", { class: "klein" }, `Een ronde = ${RONDE} ${cfg.item}, ongeveer 5 minuten.`),
             vg.record ? h("span", { class: "klein" }, `Je record: ${vg.record} van ${RONDE * 2} punten.`) : null),
+          h("details", { class: "zowerkt", open: !vg.rondes }, h("summary", {}, "Zo werkt het"),
+            h("ul", { class: "uitleg" }, cfg.uitleg.map((t) => h("li", {}, t)),
+            h("li", {}, `Een oefening is beheerst als je hem ${NODIG} keer achter elkaar in één keer goed hebt. Elke keer krijg je een andere variant.`))),
+          h("div", { class: "raster" }, tegels),
           h("div", { class: "rij", style: "margin-top:14px" },
             h("button", { class: "knop tweede", onclick: () => { if (confirmWis()) { opslag.wis(sleutel); o.laad(); o.start(); } } }, "Voortgang wissen"))));
     };
@@ -1842,12 +1846,12 @@
         h("div", { class: "kaart" },
           rondeBanner(r.nr, r.punten, max),
           record && r.nr > 1 ? h("div", { class: "melding top" }, "Nieuw persoonlijk record!") : null,
-          h("table", { class: "tabel" }, r.uitslag.map((u) => h("tr", {}, h("td", {}, u.titel), h("td", {}, `${u.pt} ${u.pt === 1 ? "punt" : "punten"}`), h("td", { class: "omhoog" }, u.verandering === "beheerst" ? "✓ beheerst" : "")))),
-          h("p", {}, rest === 0 ? "Alles beheerst. Knap!" : `Nog ${rest} ${rest === 1 ? "oefening" : "oefeningen"} te gaan. De volgende ronde krijg je nieuwe varianten.`),
           h("div", { class: "rij" },
             h("button", { class: "knop", onclick: o.nieuweRonde }, "Nog een ronde"),
             h("button", { class: "knop tweede", onclick: o.start }, "Naar het overzicht"),
             vastOnderdeel ? null : h("button", { class: "knop tweede", onclick: menu }, "Menu")),
+          h("table", { class: "tabel" }, r.uitslag.map((u) => h("tr", {}, h("td", {}, u.titel), h("td", {}, `${u.pt} ${u.pt === 1 ? "punt" : "punten"}`), h("td", { class: "omhoog" }, u.verandering === "beheerst" ? "✓ beheerst" : "")))),
+          h("p", {}, rest === 0 ? "Alles beheerst. Knap!" : `Nog ${rest} ${rest === 1 ? "oefening" : "oefeningen"} te gaan. De volgende ronde krijg je nieuwe varianten.`),
           h("div", { style: "margin-top:16px" }, h("div", { class: "klein" }, "Code voor Learnbeat (kopieer en plak bij de vraag onder deze oefening):"), h("div", { class: "code" }, code))));
     }
     GEN[cfg.code] = o;
