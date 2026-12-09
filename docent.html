@@ -130,6 +130,41 @@
     lijst.append(kaart);
   }
 
+  // Losse modellen (niet gekoppeld aan de oefenomgeving)
+  const MODELLEN = [
+    { pad: "modellen/verspreidingsmodel.html", naam: "Verspreidingsmodel: groepsimmuniteit", label: "vraagstuk vaccinaties · R₀", uitleg: "Havo: drempel voor groepsimmuniteit zelf berekenen. Vwo: SIR-model met vaccineffectiviteit en R_eff." },
+  ];
+  const mkaart = document.createElement("div"); mkaart.className = "kaart";
+  const mh2 = document.createElement("h2"); mh2.textContent = "Losse modellen"; mkaart.append(mh2);
+  const mtabel = document.createElement("table");
+  mtabel.innerHTML = "<tr><th>Model</th><th>Havo</th><th>Vwo</th></tr>";
+  for (const m of MODELLEN) {
+    const tr = document.createElement("tr");
+    const td0 = document.createElement("td");
+    const naam = document.createElement("b"); naam.textContent = m.naam; td0.append(naam);
+    const l = document.createElement("span"); l.className = "label"; l.style.marginLeft = "6px"; l.textContent = m.label; td0.append(l);
+    const u = document.createElement("div"); u.className = "klein"; u.textContent = m.uitleg; td0.append(u);
+    tr.append(td0);
+    for (const niveau of ["havo", "vwo"]) {
+      const td = document.createElement("td");
+      const url = new URL(m.pad, location.href).href.split("?")[0] + "?niveau=" + niveau;
+      td.append(
+        knop("Kopieer link", (b) => kopieer(url, b)),
+        knop("Kopieer embedcode", (b) => kopieer(embed(url, `${m.naam} ${niveau}`), b)),
+        knop("Bekijk", () => {
+          document.getElementById("voorbeeldkaart").style.display = "";
+          document.getElementById("voorbeeldtitel").textContent = `Voorbeeld: ${m.naam} · ${niveau}`;
+          document.getElementById("voorbeeld").src = url;
+          document.getElementById("voorbeeldkaart").scrollIntoView({ behavior: "smooth" });
+        }));
+      const c = document.createElement("div"); const code = document.createElement("code"); code.textContent = url; c.append(code); td.append(c);
+      tr.append(td);
+    }
+    mtabel.append(tr);
+  }
+  mkaart.append(mtabel);
+  lijst.append(mkaart);
+
   if (document.getElementById("inhoud")) {
   // ---------------- Inhoud nakijken ----------------
   const SET = (window.OEFENSETS || []).find((s) => s.id === "tryout1") || {};

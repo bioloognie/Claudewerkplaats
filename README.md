@@ -17,3 +17,6 @@
 Links: `oefenen/?thema=tryout1&niveau=havo|vwo` en eventueel
 `&onderdeel=uitleg|keten|systeem|grafiek|reken|structuur|leguit|denkwijze` (zonder onderdeel: het geheel met menu). Eén uitlegonderwerp: `&onderdeel=uitleg&deel=afweer|virus|bacterie|thermo`.
 `ketenpuzzel.html` stuurt door naar `oefenen/`.
+
+## Losse modellen
+- `modellen/verspreidingsmodel.html`: verspreidingsmodel groepsimmuniteit (vraagstuk vaccinaties). `?niveau=havo` of `?niveau=vwo` zet de modus vast; zonder parameter kiest de leerling zelf. Links en embedcodes staan op de docentpagina.
